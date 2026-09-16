@@ -1,0 +1,173 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --color-brown-700: #9d542a;
+        --color-brown-100: #fdf2e1;
+        --color-white: #ffffff;
+        /* --color-brown-700: #000000;
+        --color-brown-100: #ffe4e6;
+        --color-white: #ffffff; */
+        /* Semantic Variables */
+        --brand-primary: var(--color-brown-700);
+        --brand-secondary: var(--color-brown-100);
+        --brand-bg: var(--color-white);
+        --brand-text: #1a1a1a;
+    }
+
+    html {
+        @apply text-brand-text bg-brand-bg antialiased;
+        font-family: "Montserrat", sans-serif;
+    }
+
+    body {
+        @apply min-h-screen;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        @apply font-bold text-brand-primary;
+        line-height: 1.2;
+    }
+
+    /* Utilities */
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+
+    .is-loading {
+        position: relative;
+        pointer-events: none;
+        color: transparent !important;
+    }
+
+    .is-loading::after {
+        content: "";
+        position: absolute;
+        width: 1.25rem;
+        height: 1.25rem;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        margin: auto;
+        border: 2px solid transparent;
+        border-top-color: white;
+        /* Changed to white for visibility on primary buttons */
+        border-radius: 50%;
+        animation: spin 0.6s linear infinite;
+    }
+
+    @keyframes spin {
+        from {
+            transform: rotate(0deg);
+        }
+
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    #CartDrawerContent {
+        transition: opacity 0.3s ease;
+    }
+
+    /* Semantic Typography Classes */
+
+    /* Headings */
+    .heading-hero {
+        @apply text-2xl font-bold leading-tight;
+    }
+
+    .heading-section {
+        @apply text-2xl font-bold leading-tight;
+    }
+
+    .heading-subsection {
+        @apply text-xl sm:text-2xl lg:text-3xl font-bold leading-tight;
+    }
+
+    .heading-card {
+        @apply text-lg sm:text-xl font-bold leading-snug;
+    }
+
+    /* Body Text */
+    .body-large {
+        @apply text-base sm:text-lg leading-relaxed;
+    }
+
+    .body-base {
+        @apply text-sm sm:text-base leading-relaxed;
+    }
+
+    .body-small {
+        @apply text-xs sm:text-sm leading-normal;
+    }
+
+    /* Labels & Metadata */
+    .label-large {
+        @apply text-sm font-medium uppercase tracking-wider;
+    }
+
+    .label-base {
+        @apply text-xs font-medium uppercase tracking-widest;
+    }
+
+    .label-small {
+        @apply text-xs font-medium uppercase tracking-widest;
+    }
+
+    /* Prices */
+    .price-hero {
+        @apply text-2xl sm:text-3xl font-bold;
+    }
+
+    .price-large {
+        @apply text-xl sm:text-2xl font-bold;
+    }
+
+    .price-base {
+        @apply text-lg sm:text-xl font-bold;
+    }
+
+    .price-small {
+        @apply text-base sm:text-lg font-bold;
+    }
+
+    /* Buttons */
+    .btn-text-large {
+        @apply text-base font-medium;
+    }
+
+    .btn-text-base {
+        @apply text-sm font-bold;
+    }
+
+    .btn-text-small {
+        @apply text-xs font-bold;
+    }
+
+
+
+    /* #shopify-block-AOVRDK09HZUQvdFJVR__reelfy_videos_reelfy_section_mDn6k8 {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+        padding-bottom: 2rem !important;
+        padding-top: 2rem !important;
+    } */
+}

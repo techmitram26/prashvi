@@ -1,0 +1,138 @@
+<section class="social-section">
+  <div class="section-header">
+    <span class="section-tag">{{ section.settings.section_tag | default: 'INSTAGRAM EDITORIAL' }}</span>
+    <h2 class="section-title">{{ section.settings.title | default: 'THE WORLD OF PRASHVI' }}</h2>
+    {% if section.settings.instagram_handle != blank %}
+      <a href="{{ section.settings.instagram_url | default: 'https://instagram.com' }}" target="_blank" rel="noopener" class="social-handle">
+        {{ section.settings.instagram_handle }}
+      </a>
+    {% endif %}
+  </div>
+
+  <div class="social-gallery-7">
+    {% for block in section.blocks %}
+      {% if block.type == 'quote_card' %}
+        <div class="social-item quote-card" {{ block.shopify_attributes }}>
+          <p class="quote-text">{{ block.settings.quote_text }}</p>
+          <span class="quote-author">{{ block.settings.author }}</span>
+        </div>
+      {% else %}
+        <div class="social-item" {{ block.shopify_attributes }}>
+          {% if block.settings.media_type == 'video' and block.settings.video_url != blank %}
+            <div class="social-reel-icon">
+              {% render 'icon', icon: 'play' %}
+            </div>
+            <video loop muted playsinline data-autoplay-visible poster="{% if block.settings.image != blank %}{{ block.settings.image | image_url: width: 600 }}{% else %}{{ 'social-0' | append: forloop.index | append: '.jpg' | asset_url }}{% endif %}">
+              <source src="{{ block.settings.video_url }}" type="video/mp4">
+            </video>
+            <div class="social-item-overlay">
+              {% render 'icon', icon: 'play' %}
+              <span>PLAY REEL</span>
+            </div>
+          {% else %}
+            {% if block.settings.image != blank %}
+              <img src="{{ block.settings.image | image_url: width: 600 }}" alt="Social item" loading="lazy">
+            {% else %}
+              <img src="{{ 'social-0' | append: forloop.index | append: '.jpg' | asset_url }}" alt="Social item" loading="lazy">
+            {% endif %}
+            <div class="social-item-overlay">
+              <span>@prashvi_the_label</span>
+              <span class="btn-link" style="color:#fff;">DISCOVER</span>
+            </div>
+          {% endif %}
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Social Editorial",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_tag",
+      "label": "Tagline",
+      "default": "INSTAGRAM EDITORIAL"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "THE WORLD OF PRASHVI"
+    },
+    {
+      "type": "text",
+      "id": "instagram_handle",
+      "label": "Instagram Handle",
+      "default": "@prashvi_the_label"
+    },
+    {
+      "type": "url",
+      "id": "instagram_url",
+      "label": "Instagram Profile URL"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "social_card",
+      "name": "Social Photo/Reel Card",
+      "settings": [
+        {
+          "type": "select",
+          "id": "media_type",
+          "label": "Media Type",
+          "options": [
+            { "value": "image", "label": "Image" },
+            { "value": "video", "label": "Vertical Reel Video" }
+          ],
+          "default": "image"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photo / Video Poster Image"
+        },
+        {
+          "type": "url",
+          "id": "video_url",
+          "label": "Reel Video MP4 URL"
+        }
+      ]
+    },
+    {
+      "type": "quote_card",
+      "name": "Brand Quote Card",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "quote_text",
+          "label": "Quote Text",
+          "default": "\"Elegance is not standing out, but being remembered.\""
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Author / Label",
+          "default": "PRASHVI EDITORIAL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Social Editorial",
+      "blocks": [
+        { "type": "social_card", "settings": { "media_type": "image" } },
+        { "type": "social_card", "settings": { "media_type": "video" } },
+        { "type": "social_card", "settings": { "media_type": "image" } },
+        { "type": "quote_card" },
+        { "type": "social_card", "settings": { "media_type": "video" } },
+        { "type": "social_card", "settings": { "media_type": "image" } },
+        { "type": "social_card", "settings": { "media_type": "video" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

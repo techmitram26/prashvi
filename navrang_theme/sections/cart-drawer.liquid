@@ -1,0 +1,269 @@
+{% assign prepaid_percent = settings.cart_prepaid_discount_percent | default: 10 %}
+
+{% if cart.item_count > 0 %}
+  {% assign mrp_total = 0 %}
+  {% for item in cart.items %}
+    {% if item.variant.compare_at_price > 0 %}
+      {% assign item_mrp = item.variant.compare_at_price | times: item.quantity %}
+    {% else %}
+      {% assign item_mrp = item.variant.price | times: item.quantity %}
+    {% endif %}
+    {% assign mrp_total = mrp_total | plus: item_mrp %}
+  {% endfor %}
+  {% assign product_discount = mrp_total | minus: cart.total_price %}
+  {% assign prepaid_savings_paise = cart.total_price | times: prepaid_percent | divided_by: 100 %}
+  {% assign prepaid_savings_rupees = prepaid_savings_paise | times: 1.0 | divided_by: 100.0 | round %}
+  {% assign prepaid_savings = prepaid_savings_rupees | times: 100 %}
+  {% assign you_pay = cart.total_price | minus: prepaid_savings %}
+{% endif %}
+
+<div
+  class="fixed inset-0 z-[100] overflow-hidden"
+  x-show="cartOpen"
+  x-cloak
+  role="dialog"
+  aria-modal="true"
+>
+  <!-- Overlay -->
+  <div
+    class="absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity"
+    x-show="cartOpen"
+    x-transition:enter="ease-out duration-300"
+    x-transition:enter-start="opacity-0"
+    x-transition:enter-end="opacity-100"
+    x-transition:leave="ease-in duration-200"
+    x-transition:leave-start="opacity-100"
+    x-transition:leave-end="opacity-0"
+    @click="cartOpen = false"
+  ></div>
+
+  <!-- Panel -->
+  <div class="fixed inset-y-0 right-0 flex max-w-full pl-10">
+    <div
+      class="w-screen max-w-md transform transition ease-in-out duration-300 sm:duration-500"
+      x-show="cartOpen"
+      x-transition:enter="transform transition ease-in-out duration-300 sm:duration-500"
+      x-transition:enter-start="translate-x-full"
+      x-transition:enter-end="translate-x-0"
+      x-transition:leave="transform transition ease-in-out duration-300 sm:duration-500"
+      x-transition:leave-start="translate-x-0"
+      x-transition:leave-end="translate-x-full"
+    >
+      <div id="CartDrawerContent" class="flex h-full flex-col bg-slate-50 shadow-2xl relative">
+        <div class="cart-spinner-container">
+          <div class="cart-spinner"></div>
+        </div>
+
+        <!-- Header -->
+        <div class="flex items-center justify-between px-4 py-4 bg-white border-b border-slate-100">
+          <div class="flex items-center gap-2.5">
+            <svg class="w-5 h-5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+            </svg>
+            <h2 class="text-base font-bold text-slate-900">Your Cart ({{ cart.item_count }})</h2>
+          </div>
+          <button type="button" class="p-2 text-slate-400 hover:text-slate-600 transition-colors rounded-lg hover:bg-slate-50" @click="cartOpen = false">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Content -->
+        <div class="flex-1 overflow-y-auto no-scrollbar">
+          {% if cart.item_count > 0 %}
+            <div class="px-3 py-2.5 space-y-2">
+
+              <!-- Prepaid Promo Banner -->
+              {% comment %} {% if prepaid_percent > 0 %}
+                <div class="bg-green-50 border border-green-200 rounded-xl px-2.5 py-2 flex items-center justify-between gap-2">
+                  <div class="flex-1 min-w-0">
+                    <div class="flex items-center gap-1 mb-0.5">
+                      <svg class="w-3 h-3 text-green-600 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M17.707 9.293a1 1 0 010 1.414l-7 7a1 1 0 01-1.414 0l-7-7A.997.997 0 012 10V5a3 3 0 013-3h5c.256 0 .512.098.707.293l7 7zM5 6a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd"/>
+                      </svg>
+                      <p class="text-[10px] sm:text-xs font-bold text-green-700 whitespace-nowrap">Pay online & get EXTRA {{ prepaid_percent }}% OFF</p>
+                    </div>
+                    <p class="text-[10px] text-green-600 pl-4">
+                      Save {{ prepaid_savings | money_without_trailing_zeros | replace: 'Rs.', '₹' }} on prepaid!
+                    </p>
+                  </div>
+                  <div class="text-right shrink-0 pl-2.5 border-l border-green-200">
+                    <p class="text-[9px] text-slate-500 font-medium leading-none mb-0.5">Final Price</p>
+                    <p class="text-sm font-bold text-slate-800">{{ you_pay | money_without_trailing_zeros | replace: 'Rs.', '₹' }}</p>
+                  </div>
+                </div>
+              {% endif %} {% endcomment %}
+
+              <!-- Cart Items -->
+              <div class="bg-white rounded-xl border border-slate-100 overflow-hidden">
+                <div class="divide-y divide-slate-50">
+                  {% for item in cart.items %}
+                    <div class="p-2.5 flex gap-2.5" data-cart-item="{{ forloop.index }}">
+                      <!-- Image -->
+                      <div class="w-20 h-20 shrink-0 rounded-xl overflow-hidden bg-slate-100">
+                        {{ item.image | image_url: width: 200 | image_tag: class: 'w-full h-full object-cover' }}
+                      </div>
+
+                      <!-- Details -->
+                      <div class="flex-1 flex flex-col min-w-0">
+                        <h4 class="font-bold text-slate-800 text-xs leading-snug mb-1 truncate-2-lines">
+                          {{ item.product.title }}
+                          {% if item.variant.title != 'Default Title' %}
+                            <span class="font-normal text-slate-400"> | {{ item.variant.title }}</span>
+                          {% endif %}
+                        </h4>
+
+                        <div class="flex items-center gap-2">
+                          <span class="text-sm font-bold text-slate-900">
+                            {{ item.final_price | money_without_trailing_zeros | replace: 'Rs.', '₹' }}
+                          </span>
+                          {% if item.variant.compare_at_price > item.variant.price %}
+                            <span class="text-[11px] text-slate-400 line-through">
+                              {{ item.variant.compare_at_price | money_without_trailing_zeros | replace: 'Rs.', '₹' }}
+                            </span>
+                            {% assign discount_percent = item.variant.compare_at_price | minus: item.variant.price | times: 100.0 | divided_by: item.variant.compare_at_price | round %}
+                            <span class="text-[11px] font-bold text-emerald-500">{{ discount_percent }}% Off</span>
+                          {% endif %}
+                        </div>
+
+                        <div class="flex items-center justify-between mt-auto pt-2">
+                          <div class="flex items-center border border-slate-200 rounded-lg overflow-hidden bg-white">
+                            <button
+                              type="button"
+                              class="w-7 h-7 flex items-center justify-center text-slate-400 hover:text-slate-600 hover:bg-slate-50 transition-colors"
+                              onclick="window.updateCart({{ forloop.index }}, {{ item.quantity | minus: 1 }})"
+                              aria-label="Decrease quantity"
+                            >
+                              <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"></path></svg>
+                            </button>
+                            <span class="w-7 text-center text-xs font-bold text-slate-800">{{ item.quantity }}</span>
+                            <button
+                              type="button"
+                              class="w-7 h-7 flex items-center justify-center text-slate-400 hover:text-slate-600 hover:bg-slate-50 transition-colors"
+                              onclick="window.updateCart({{ forloop.index }}, {{ item.quantity | plus: 1 }})"
+                              aria-label="Increase quantity"
+                            >
+                              <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                            </button>
+                          </div>
+
+                          <button
+                            type="button"
+                            class="p-1.5 text-slate-300 hover:text-rose-500 transition-colors"
+                            onclick="window.updateCart({{ forloop.index }}, 0)"
+                            aria-label="Remove item"
+                          >
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                            </svg>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  {% endfor %}
+                </div>
+              </div>
+
+              <!-- Trust Badges -->
+              <div class="bg-white rounded-xl border border-slate-100 px-3 py-2.5">
+                <div class="grid grid-cols-3 gap-1">
+                  <div class="flex flex-col items-center text-center gap-1">
+                    <svg class="w-4 h-4 text-[#8B5E3C]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"></path>
+                    </svg>
+                    <span class="text-[10px] font-semibold text-slate-700 leading-tight">Delivery</span>
+                    <span class="text-[10px] text-slate-400 leading-tight">3–5 Days</span>
+                  </div>
+                  <div class="flex flex-col items-center text-center gap-1">
+                    <svg class="w-4 h-4 text-[#8B5E3C]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                    </svg>
+                    <span class="text-[10px] font-semibold text-slate-700 leading-tight">Secure</span>
+                    <span class="text-[10px] text-slate-400 leading-tight">Payments</span>
+                  </div>
+                  <div class="flex flex-col items-center text-center gap-1">
+                    <svg class="w-4 h-4 text-[#8B5E3C]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path>
+                    </svg>
+                    <span class="text-[10px] font-semibold text-slate-700 leading-tight">Easy</span>
+                    <span class="text-[10px] text-slate-400 leading-tight">Exchange</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Price Details -->
+              {% comment %} <div class="bg-white rounded-xl border border-slate-100 p-3">
+                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">Price Details</p>
+                <div class="space-y-2">
+                  <div class="flex justify-between items-center">
+                    <span class="text-sm text-slate-500">MRP</span>
+                    <span class="text-sm text-slate-400 line-through">{{ mrp_total | money_without_trailing_zeros | replace: 'Rs.', '₹' }}</span>
+                  </div>
+                  {% if product_discount > 0 %}
+                    <div class="flex justify-between items-center">
+                      <span class="text-sm text-slate-600">Discount</span>
+                      <span class="text-sm font-medium text-emerald-600">- {{ product_discount | money_without_trailing_zeros | replace: 'Rs.', '₹' }}</span>
+                    </div>
+                  {% endif %}
+                  {% if prepaid_percent > 0 %}
+                    <div class="flex justify-between items-center">
+                      <span class="text-sm text-slate-600">Extra off on prepaid</span>
+                      <span class="text-sm font-medium text-emerald-600">- {{ prepaid_savings | money_without_trailing_zeros | replace: 'Rs.', '₹' }}</span>
+                    </div>
+                  {% endif %}
+                  <div class="border-t border-slate-100 pt-2 flex justify-between items-center">
+                    <span class="text-sm font-bold text-slate-800">You pay (Online)</span>
+                    <span class="text-base font-bold text-slate-900">{{ you_pay | money_without_trailing_zeros | replace: 'Rs.', '₹' }}</span>
+                  </div>
+                </div>
+              </div> {% endcomment %}
+            </div>
+          {% else %}
+            <div class="flex flex-col items-center justify-center h-full text-center p-8">
+              <div class="w-24 h-24 rounded-full bg-slate-50 flex items-center justify-center text-slate-200 mb-6">
+                <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-slate-800 mb-2">Your cart is empty</h3>
+              <p class="text-slate-400 mb-8 max-w-[240px]">Looks like you haven't added anything to your cart yet.</p>
+              <a href="/collections/all" @click="cartOpen = false" class="inline-block px-10 py-4 bg-black text-white font-bold rounded-xl hover:bg-slate-900 transition-all text-sm uppercase tracking-widest">
+                Start Shopping
+              </a>
+            </div>
+          {% endif %}
+        </div>
+        <div style="padding: 0 16px;">
+          <a href="/checkout" class="block w-full text-center bg-black text-white font-bold py-3.5 rounded-xl hover:bg-slate-900 transition-all" style="height:52px;line-height:52px;padding:0;">
+            Proceed to Checkout
+          </a>
+        </div>
+        <!-- Footer -->
+        {% if cart.item_count > 0 %}
+          <div class="border-t border-slate-100 px-3 pt-2.5 pb-3 bg-white">
+            <form action="{{ routes.cart_url }}" method="post" id="cart">
+              
+            </form>
+            {% comment %} {% if prepaid_percent > 0 %}
+              <p class="text-center text-[11px] text-slate-400 mt-2">
+                Save <span class="font-bold text-emerald-600">{{ prepaid_savings | money_without_trailing_zeros | replace: 'Rs.', '₹' }}</span> extra on prepaid orders
+              </p>
+            {% endif %} {% endcomment %}
+            <div class="mt-3 flex justify-center">
+              <img src="{{ 'payment-badges.png' | asset_url }}" alt="Accepted payment methods" class="w-full object-contain">
+            </div>
+          </div>
+        {% endif %}
+
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Cart Drawer",
+  "settings": []
+}
+{% endschema %}

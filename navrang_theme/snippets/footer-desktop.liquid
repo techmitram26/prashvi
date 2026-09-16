@@ -1,0 +1,131 @@
+<div class=" px-6 ">
+  <div class="grid grid-cols-4 mb-12">
+    
+    <!-- Column 1: Brand & Social -->
+    <div class="space-y-6 ">
+      <div class="flex flex-col items-start">
+        <a href="{{ routes.root_url }}" title="Home" class="block mb-4">
+          {%- if section.settings.logo != blank -%}
+            <img
+              src="{{ section.settings.logo | image_url: width: 400 }}"
+              alt="{{ shop.name }}"
+              style="height: {{ section.settings.logo_height }}px;"
+              class="w-auto"
+              loading="lazy"
+            >
+          {%- elsif settings.logo != blank -%}
+            <img
+              src="{{ settings.logo | image_url: width: 400 }}"
+              alt="{{ shop.name }}"
+              style="height: {{ section.settings.logo_height }}px;"
+              class="w-auto"
+              loading="lazy"
+            >
+          {%- else -%}
+            <h3 class="text-2xl font-bold text-brand-primary">NAVRANG</h3>
+          {%- endif -%}
+        </a>
+        <p class="text-brand-text/80 text-sm leading-relaxed">Sarees crafted with love in India. Creating sustainable and beautiful art for your everyday life.</p>
+      </div>
+      
+      <a href="https://www.instagram.com/navrangdrapes" target="_blank" title="Follow us on Instagram" class="inline-flex items-center gap-3 px-4 py-2 bg-brand-bg border border-brand-secondary/40 rounded-xl group hover:border-brand-primary/40 transition-all">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-[#FFB700] via-brand-primary to-[#9C27B0] flex items-center justify-center text-white shrink-0">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.791-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.209-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </div>
+        <div>
+          <h5 class="text-sm font-bold text-brand-text">@navrangdrapes</h5>
+          <p class="text-[11px] text-brand-text/60">Follow for updates</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="flex flex-col justify-start items-start px-6">
+  <h4 class="text-brand-primary text-xs font-bold tracking-[0.2em] uppercase mb-6">
+    SHOP ALL
+  </h4>
+
+  <ul class="space-y-4">
+    <li>
+      <a href="{{ routes.all_products_collection_url }}" title="All Products" class="text-sm text-brand-text/80 hover:text-brand-primary transition-colors inline-flex items-center group">
+        All Products
+        <svg class="w-3 h-3 ml-2 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+      </a>
+    </li>
+    {% for collection in collections %}
+      {% if collection.all_products_count > 0 %}
+        <li>
+          <a
+            href="{{ collection.url }}"
+            title="{{ collection.title | escape }}"
+            class="text-sm text-brand-text/80 hover:text-brand-primary transition-colors inline-flex items-center group"
+          >
+            {{ collection.title }}
+            <svg
+              class="w-3 h-3 ml-2 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+          </a>
+        </li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+</div>
+
+    <div class="flex flex-col justify-start items-start px-6" >
+      <h4 class="text-brand-primary text-xs font-bold tracking-[0.2em] uppercase mb-6">QUICK LINKS</h4>
+      <ul class="space-y-4">
+        {% for link in linklists[section.settings.footer_links].links %}
+          <li>
+            <a href="{{ link.url }}" title="{{ link.title | escape }}" class="text-sm text-brand-text/80 hover:text-brand-primary transition-colors inline-flex items-center group">
+              {{ link.title }}
+              <svg class="w-3 h-3 ml-2 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </a>
+          </li>
+        {% endfor %}
+        {% if linklists[section.settings.footer_links] == blank %}
+          <li><a href="/pages/about" title="About Us" class="text-sm text-brand-text/80 hover:text-brand-primary transition-colors">About Us</a></li>
+          <li><a href="/pages/contact" title="Contact Us" class="text-sm text-brand-text/80 hover:text-brand-primary transition-colors">Contact Us</a></li>
+          <li><a href="/policies/privacy-policy" title="Privacy Policy" class="text-sm text-brand-text/80 hover:text-brand-primary transition-colors">Privacy Policy</a></li>
+        {% endif %}
+      </ul>
+    </div>
+
+    <!-- Column 4: Newsletter -->
+    <div >
+      <h4 class="text-brand-primary text-xs font-bold tracking-[0.2em] uppercase mb-6">SUBSCRIBE</h4>
+      <p class="text-sm text-brand-text/80 mb-4">Stay updated on new launches.</p>
+      
+      {% form 'customer', class: 'relative mb-4' %}
+        <div class="flex items-center bg-brand-bg border border-brand-secondary/40 rounded-full p-1 focus-within:ring-2 focus-within:ring-brand-primary/10 transition-all">
+          <input 
+            type="email" 
+            name="contact[email]" 
+            placeholder="Your email address" 
+            class="flex-1 px-4 py-2 text-sm bg-transparent border-none focus:outline-none placeholder-brand-text/40"
+            required
+          >
+          <button type="submit" class="bg-brand-primary text-white text-xs font-bold uppercase tracking-widest px-6 py-2.5 rounded-full hover:opacity-90 transition-opacity shrink-0">
+            Join
+          </button>
+        </div>
+        {% if form.posted_successfully? %}
+          <p class="text-[11px] text-brand-text/80 mt-2 flex items-center gap-1 justify-center">
+            <svg class="w-3 h-3 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+            Check your inbox ✨
+          </p>
+        {% endif %}
+      {% endform %}
+    </div>
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="pt-8 border-t border-brand-secondary/20 flex flex-col md:flex-row justify-between items-center gap-4">
+    <p class="text-brand-text/60 text-xs">
+      © {{ 'now' | date: "%Y" }} Navrang Drapes
+    </p>
+  </div>
+</div>

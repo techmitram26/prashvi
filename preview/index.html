@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRASHVI THE LABEL — Contemporary Indian Luxury</title>
+    
+    <!-- Google Fonts for Luxury Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Luxury Prototype Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 1. ANNOUNCEMENT BAR -->
+    <div class="announcement-bar">
+        COMPLIMENTARY SHIPPING ACROSS INDIA
+    </div>
+
+    <!-- 2. HEADER (Transparent over hero, solid Ivory on scroll) -->
+    <header class="main-header">
+        <div class="header-container">
+            <nav class="nav-left" aria-label="Main Navigation">
+                <ul>
+                    <li><a href="#collections" class="nav-link">SHOP</a></li>
+                    <li><a href="#collections" class="nav-link">COLLECTIONS</a></li>
+                    <li><a href="#editorial" class="nav-link">ABOUT</a></li>
+                    <li><a href="#lookbook" class="nav-link">JOURNAL</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-brand">
+                <a href="#" class="brand-logo">
+                    <span class="brand-name">PRASHVI</span>
+                    <span class="brand-subtext">THE LABEL</span>
+                </a>
+            </div>
+
+            <div class="nav-right">
+                <button class="nav-icon-btn" aria-label="Search">
+                    <svg viewBox="0 0 24 24"><path d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+                    <span>Search</span>
+                </button>
+                <button class="nav-icon-btn" aria-label="Account">
+                    <svg viewBox="0 0 24 24"><path d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
+                    <span>Account</span>
+                </button>
+                <button class="nav-icon-btn" aria-label="Wishlist">
+                    <svg viewBox="0 0 24 24"><path d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
+                    <span>Wishlist</span>
+                </button>
+                <button class="nav-icon-btn" aria-label="Cart">
+                    <svg viewBox="0 0 24 24"><path d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z"/></svg>
+                    <span class="cart-count">(0)</span>
+                </button>
+            </div>
+        </div>
+    <!-- 2.5. CATEGORY CIRCLE SLIDER (Vaarabella Feature) -->
+    <div class="collection-circle-section" style="padding: 16px var(--container-padding); background-color: var(--color-bg-primary); border-bottom: 1px solid var(--color-border-light);">
+        <div class="collection-circle-slider" style="display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; -webkit-overflow-scrolling: touch;">
+            <a href="#collections" class="circle-item" style="flex: 0 0 auto; text-align: center; text-decoration: none;">
+                <div class="circle-img-wrapper" style="width: 76px; height: 76px; border-radius: 50%; padding: 2px; border: 1.5px solid var(--color-gold); overflow: hidden; margin: 0 auto 6px auto;">
+                    <img src="assets/collection-01.jpg" alt="Lehengas" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+                </div>
+                <span style="font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-dark); font-weight: 500;">Lehengas</span>
+            </a>
+            <a href="#collections" class="circle-item" style="flex: 0 0 auto; text-align: center; text-decoration: none;">
+                <div class="circle-img-wrapper" style="width: 76px; height: 76px; border-radius: 50%; padding: 2px; border: 1.5px solid var(--color-gold); overflow: hidden; margin: 0 auto 6px auto;">
+                    <img src="assets/collection-02.jpg" alt="Anarkalis" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+                </div>
+                <span style="font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-dark); font-weight: 500;">Anarkalis</span>
+            </a>
+            <a href="#collections" class="circle-item" style="flex: 0 0 auto; text-align: center; text-decoration: none;">
+                <div class="circle-img-wrapper" style="width: 76px; height: 76px; border-radius: 50%; padding: 2px; border: 1.5px solid var(--color-gold); overflow: hidden; margin: 0 auto 6px auto;">
+                    <img src="assets/collection-03.jpg" alt="Sarees" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+                </div>
+                <span style="font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-dark); font-weight: 500;">Sarees</span>
+            </a>
+            <a href="#collections" class="circle-item" style="flex: 0 0 auto; text-align: center; text-decoration: none;">
+                <div class="circle-img-wrapper" style="width: 76px; height: 76px; border-radius: 50%; padding: 2px; border: 1.5px solid var(--color-gold); overflow: hidden; margin: 0 auto 6px auto;">
+                    <img src="assets/collection-04.jpg" alt="Kurta Sets" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+                </div>
+                <span style="font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-dark); font-weight: 500;">Kurta Sets</span>
+            </a>
+            <a href="#collections" class="circle-item" style="flex: 0 0 auto; text-align: center; text-decoration: none;">
+                <div class="circle-img-wrapper" style="width: 76px; height: 76px; border-radius: 50%; padding: 2px; border: 1.5px solid var(--color-gold); overflow: hidden; margin: 0 auto 6px auto;">
+                    <img src="assets/lookbook-01.jpg" alt="Festive" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+                </div>
+                <span style="font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-dark); font-weight: 500;">Festive</span>
+            </a>
+            <a href="#collections" class="circle-item" style="flex: 0 0 auto; text-align: center; text-decoration: none;">
+                <div class="circle-img-wrapper" style="width: 76px; height: 76px; border-radius: 50%; padding: 2px; border: 1.5px solid var(--color-gold); overflow: hidden; margin: 0 auto 6px auto;">
+                    <img src="assets/lookbook-03.jpg" alt="Bridal" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+                </div>
+                <span style="font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-dark); font-weight: 500;">Bridal</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- 3. HERO SECTION (Approx 85vh) -->
+    <section class="hero-section">
+        <div class="hero-background">
+            <img src="assets/hero.jpg" alt="PRASHVI Luxury Campaign" id="heroMedia">
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-text-block">
+                <span class="hero-subtitle">CONTEMPORARY INDIAN LUXURY</span>
+                <h1 class="hero-title">TIMELESS. ELEGANT. YOU.</h1>
+                <p class="hero-tagline">BESPOKE OCCASION & BRIDAL COUTURE</p>
+                <a href="#collections" class="btn-primary">SHOP NEW ARRIVALS</a>
+            </div>
+            <div class="hero-controls">
+                <div class="hero-pagination">
+                    <span>01</span>
+                    <span class="divider"></span>
+                    <span style="opacity: 0.5;">03</span>
+                </div>
+                <div class="scroll-indicator">
+                    <div class="scroll-line"></div>
+                    <span>SCROLL TO DISCOVER</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. EXPLORE COLLECTIONS (4 Vertical 9:16 Cards with Reels Support) -->
+    <section class="section-padding" id="collections">
+        <div class="collections-header-row">
+            <div class="section-header" style="text-align: left; margin: 0;">
+                <span class="section-tag">CURATED SELECTION</span>
+                <h2 class="section-title">EXPLORE COLLECTIONS</h2>
+            </div>
+            <div class="carousel-nav-arrows">
+                <button class="carousel-arrow" aria-label="Previous collection">&lt;</button>
+                <button class="carousel-arrow" aria-label="Next collection">&gt;</button>
+            </div>
+        </div>
+
+        <div class="collections-grid">
+            <!-- Collection Card 1 -->
+            <div class="reel-card">
+                <div class="reel-media">
+                    <video loop muted playsinline data-autoplay-visible poster="assets/collection-01.jpg">
+                        <source src="assets/reel-01.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="reel-overlay">
+                    <div class="reel-badge">
+                        <svg viewBox="0 0 24 24"><path d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z"/></svg>
+                    </div>
+                    <div class="reel-content">
+                        <h3 class="reel-title">NEW ARRIVALS</h3>
+                        <span class="reel-cta">SHOP NOW &rarr;</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Collection Card 2 -->
+            <div class="reel-card">
+                <div class="reel-media">
+                    <video loop muted playsinline data-autoplay-visible poster="assets/collection-02.jpg">
+                        <source src="assets/reel-02.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="reel-overlay">
+                    <div class="reel-badge">
+                        <svg viewBox="0 0 24 24"><path d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z"/></svg>
+                    </div>
+                    <div class="reel-content">
+                        <h3 class="reel-title">SIGNATURE</h3>
+                        <span class="reel-cta">SHOP NOW &rarr;</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Collection Card 3 -->
+            <div class="reel-card">
+                <div class="reel-media">
+                    <video loop muted playsinline data-autoplay-visible poster="assets/collection-03.jpg">
+                        <source src="assets/reel-03.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="reel-overlay">
+                    <div class="reel-badge">
+                        <svg viewBox="0 0 24 24"><path d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z"/></svg>
+                    </div>
+                    <div class="reel-content">
+                        <h3 class="reel-title">FESTIVE</h3>
+                        <span class="reel-cta">SHOP NOW &rarr;</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Collection Card 4 -->
+            <div class="reel-card">
+                <div class="reel-media">
+                    <video loop muted playsinline data-autoplay-visible poster="assets/collection-04.jpg">
+                        <source src="assets/reel-04.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="reel-overlay">
+                    <div class="reel-badge">
+                        <svg viewBox="0 0 24 24"><path d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z"/></svg>
+                    </div>
+                    <div class="reel-content">
+                        <h3 class="reel-title">BRIDAL</h3>
+                        <span class="reel-cta">SHOP NOW &rarr;</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. THE PRASHVI EDIT (Dark Editorial Feature Section) -->
+    <section class="editorial-dark-section" id="editorial">
+        <div class="editorial-container">
+            <div class="editorial-media-wrapper">
+                <img src="assets/edit-banner.jpg" alt="The Prashvi Edit Craftsmanship">
+                <button class="play-button-circular play-film-trigger" data-video-src="assets/edit-film.mp4" aria-label="Watch the film">
+                    <svg viewBox="0 0 24 24"><path d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z"/></svg>
+                </button>
+            </div>
+
+            <div class="editorial-text-content">
+                <span class="section-tag">CINEMATIC ESSAY</span>
+                <h2 class="editorial-title">THE PRASHVI EDIT</h2>
+                <p class="editorial-desc">"A celebration of craftsmanship, femininity and modern luxury — meticulously woven for moments that transcend time."</p>
+                <button class="btn-primary btn-light play-film-trigger" data-video-src="assets/edit-film.mp4">WATCH THE FILM</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. LOOKBOOK (Ivory Section with 4-Card Mix) -->
+    <section class="lookbook-section" id="lookbook">
+        <div class="lookbook-grid-container">
+            <div class="lookbook-intro">
+                <span class="section-tag">CAMPAIGN LOOKBOOK</span>
+                <h2 class="section-title">LOOKBOOK</h2>
+                <p class="lookbook-desc">Where tradition meets contemporary elegance. Immerse yourself in the detailed artistry of hand-embellished zardozi, fluid silks, and regal silhouettes.</p>
+                <a href="#collections" class="btn-link">EXPLORE LOOKBOOK &rarr;</a>
+            </div>
+
+            <div class="lookbook-cards-grid">
+                <!-- Lookbook 1: Image -->
+                <div class="lookbook-card portrait-9-16">
+                    <img src="assets/lookbook-01.jpg" alt="Lookbook 01">
+                    <div class="lookbook-card-info">
+                        <span class="lookbook-card-title">Royal Heritage Anarkali</span>
+                        <span class="btn-link" style="color:#fff;">VIEW</span>
+                    </div>
+                </div>
+
+                <!-- Lookbook 2: Vertical Video -->
+                <div class="lookbook-card portrait-9-16">
+                    <video loop muted playsinline data-autoplay-visible poster="assets/lookbook-02.jpg">
+                        <source src="assets/lookbook-02.mp4" type="video/mp4">
+                    </video>
+                    <div class="lookbook-card-info">
+                        <span class="lookbook-card-title">Contemporary Zardozi</span>
+                        <span class="btn-link" style="color:#fff;">REEL</span>
+                    </div>
+                </div>
+
+                <!-- Lookbook 3: Image -->
+                <div class="lookbook-card portrait-9-16">
+                    <img src="assets/lookbook-03.jpg" alt="Lookbook 03">
+                    <div class="lookbook-card-info">
+                        <span class="lookbook-card-title">Ivory Hand-embroidered Saree</span>
+                        <span class="btn-link" style="color:#fff;">VIEW</span>
+                    </div>
+                </div>
+
+                <!-- Lookbook 4: Vertical Video -->
+                <div class="lookbook-card portrait-9-16">
+                    <video loop muted playsinline data-autoplay-visible poster="assets/lookbook-04.jpg">
+                        <source src="assets/lookbook-04.mp4" type="video/mp4">
+                    </video>
+                    <div class="lookbook-card-info">
+                        <span class="lookbook-card-title">Modern Festive Kurta Set</span>
+                        <span class="btn-link" style="color:#fff;">REEL</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. SOCIAL EDITORIAL (The World of Prashvi - 7-Item Grid) -->
+    <section class="social-section">
+        <div class="section-header">
+            <span class="section-tag">INSTAGRAM EDITORIAL</span>
+            <h2 class="section-title">THE WORLD OF PRASHVI</h2>
+            <a href="https://instagram.com" target="_blank" rel="noopener" class="social-handle">@prashvi_the_label</a>
+        </div>
+
+        <div class="social-gallery-7">
+            <!-- 1. Image -->
+            <div class="social-item">
+                <img src="assets/social-01.jpg" alt="Social 01">
+                <div class="social-item-overlay">
+                    <span>@prashvi_the_label</span>
+                    <span class="btn-link" style="color:#fff;">DISCOVER</span>
+                </div>
+            </div>
+
+            <!-- 2. Vertical Reel -->
+            <div class="social-item">
+                <div class="social-reel-icon">
+                    <svg viewBox="0 0 24 24"><path d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z"/></svg>
+                </div>
+                <video loop muted playsinline data-autoplay-visible poster="assets/social-02.jpg">
+                    <source src="assets/social-02.mp4" type="video/mp4">
+                </video>
+                <div class="social-item-overlay">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z"/></svg>
+                    <span>PLAY REEL</span>
+                </div>
+            </div>
+
+            <!-- 3. Image -->
+            <div class="social-item">
+                <img src="assets/social-03.jpg" alt="Social 03">
+                <div class="social-item-overlay">
+                    <span>@prashvi_the_label</span>
+                    <span class="btn-link" style="color:#fff;">DISCOVER</span>
+                </div>
+            </div>
+
+            <!-- 4. Instagram Quote Card / Follow Card -->
+            <div class="social-item quote-card">
+                <p class="quote-text">"Elegance is not standing out, but being remembered."</p>
+                <span class="quote-author">PRASHVI EDITORIAL</span>
+            </div>
+
+            <!-- 5. Vertical Reel -->
+            <div class="social-item">
+                <div class="social-reel-icon">
+                    <svg viewBox="0 0 24 24"><path d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z"/></svg>
+                </div>
+                <video loop muted playsinline data-autoplay-visible poster="assets/social-05.jpg">
+                    <source src="assets/social-05.mp4" type="video/mp4">
+                </video>
+                <div class="social-item-overlay">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z"/></svg>
+                    <span>PLAY REEL</span>
+                </div>
+            </div>
+
+            <!-- 6. Image -->
+            <div class="social-item">
+                <img src="assets/social-06.jpg" alt="Social 06">
+                <div class="social-item-overlay">
+                    <span>@prashvi_the_label</span>
+                    <span class="btn-link" style="color:#fff;">DISCOVER</span>
+                </div>
+            </div>
+
+            <!-- 7. Vertical Reel -->
+            <div class="social-item">
+                <div class="social-reel-icon">
+                    <svg viewBox="0 0 24 24"><path d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z"/></svg>
+                </div>
+                <video loop muted playsinline data-autoplay-visible poster="assets/social-07.jpg">
+                    <source src="assets/social-07.mp4" type="video/mp4">
+                </video>
+                <div class="social-item-overlay">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z"/></svg>
+                    <span>PLAY REEL</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. SERVICE STRIP (5 Columns with Thin Elegant SVG Icons) -->
+    <section class="service-strip">
+        <div class="service-container">
+            <div class="service-item">
+                <div class="service-icon">
+                    <svg viewBox="0 0 24 24"><path d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.25V3.75a1.125 1.125 0 00-1.125-1.125h-6.75A1.125 1.125 0 004.5 3.75v10.5"/></svg>
+                </div>
+                <h4 class="service-title">COMPLIMENTARY SHIPPING</h4>
+                <span class="service-subtitle">Across India</span>
+            </div>
+
+            <div class="service-item">
+                <div class="service-icon">
+                    <svg viewBox="0 0 24 24"><path d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/></svg>
+                </div>
+                <h4 class="service-title">EASY RETURNS</h4>
+                <span class="service-subtitle">14 Days Return</span>
+            </div>
+
+            <div class="service-item">
+                <div class="service-icon">
+                    <svg viewBox="0 0 24 24"><path d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"/></svg>
+                </div>
+                <h4 class="service-title">QUALITY ASSURED</h4>
+                <span class="service-subtitle">Finest Fabrics</span>
+            </div>
+
+            <div class="service-item">
+                <div class="service-icon">
+                    <svg viewBox="0 0 24 24"><path d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
+                </div>
+                <h4 class="service-title">MADE WITH LOVE</h4>
+                <span class="service-subtitle">Handcrafted</span>
+            </div>
+
+            <div class="service-item">
+                <div class="service-icon">
+                    <svg viewBox="0 0 24 24"><path d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
+                </div>
+                <h4 class="service-title">SECURE PAYMENTS</h4>
+                <span class="service-subtitle">100% Secure</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. NEWSLETTER (Dark Campaign Image Background) -->
+    <section class="newsletter-section">
+        <div class="newsletter-bg">
+            <img src="assets/newsletter-bg.jpg" alt="Newsletter backdrop">
+        </div>
+        <div class="newsletter-content">
+            <span class="section-tag" style="color: var(--color-gold);">EXCLUSIVE ACCESS</span>
+            <h2 class="newsletter-title">BE PART OF THE PRASHVI WORLD</h2>
+            <p class="newsletter-desc">Be the first to discover new collections, private edits and exclusive offers.</p>
+            
+            <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing to PRASHVI THE LABEL.');">
+                <input type="email" class="newsletter-input" placeholder="ENTER YOUR EMAIL ADDRESS" required>
+                <button type="submit" class="newsletter-btn">SUBSCRIBE</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- 10. FOOTER (Dark Espresso Background) -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-brand-col">
+                <div class="brand-logo footer-logo">
+                    <span class="brand-name">PRASHVI</span>
+                    <span class="brand-subtext">THE LABEL</span>
+                </div>
+                <p class="footer-desc">Contemporary Indian luxury wear for the modern woman. Crafting timeless silhouettes that honor heritage embroidery with modern sensibilities.</p>
+            </div>
+
+            <div>
+                <h4 class="footer-title">SHOP</h4>
+                <ul class="footer-links">
+                    <li><a href="#collections">New Arrivals</a></li>
+                    <li><a href="#collections">All Products</a></li>
+                    <li><a href="#collections">Sarees</a></li>
+                    <li><a href="#collections">Lehengas</a></li>
+                    <li><a href="#collections">Kurta Sets</a></li>
+                    <li><a href="#collections">Tops & Tunics</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="footer-title">COLLECTIONS</h4>
+                <ul class="footer-links">
+                    <li><a href="#collections">Signature</a></li>
+                    <li><a href="#collections">Festive</a></li>
+                    <li><a href="#collections">Bridal</a></li>
+                    <li><a href="#collections">Occasions</a></li>
+                    <li><a href="#collections">Best Sellers</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="footer-title">CUSTOMER CARE</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Shipping & Delivery</a></li>
+                    <li><a href="#">Returns & Exchange</a></li>
+                    <li><a href="#">Size Guide</a></li>
+                    <li><a href="#">Care Instructions</a></li>
+                    <li><a href="#">FAQs</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="footer-title">ABOUT</h4>
+                <ul class="footer-links">
+                    <li><a href="#editorial">Our Story</a></li>
+                    <li><a href="#lookbook">Journal</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; PRASHVI THE LABEL. All Rights Reserved.</span>
+            <span>MADE WITH &hearts; IN INDIA.</span>
+        </div>
+    </footer>
+
+    <!-- VIDEO MODAL PLAYER -->
+    <div class="video-modal" id="videoModal">
+        <div class="modal-content">
+            <button class="modal-close-btn" id="closeModalBtn" aria-label="Close modal">&times;</button>
+            <video id="modalVideo" controls loop playsinline></video>
+        </div>
+    </div>
+
+    <!-- Main JS File -->
+    <script src="script.js"></script>
+</body>
+</html>

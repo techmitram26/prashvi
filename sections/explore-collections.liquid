@@ -1,0 +1,115 @@
+<section class="section-padding" id="collections">
+  <div class="collections-header-row">
+    <div class="section-header" style="text-align: left; margin: 0;">
+      <span class="section-tag">{{ section.settings.section_tag | default: 'CURATED SELECTION' }}</span>
+      <h2 class="section-title">{{ section.settings.title | default: 'EXPLORE COLLECTIONS' }}</h2>
+    </div>
+    <div class="carousel-nav-arrows">
+      <button class="carousel-arrow" aria-label="Previous collection">&lt;</button>
+      <button class="carousel-arrow" aria-label="Next collection">&gt;</button>
+    </div>
+  </div>
+
+  <div class="collections-grid">
+    {% for block in section.blocks %}
+      <div class="reel-card" {{ block.shopify_attributes }}>
+        <a href="{{ block.settings.link | default: '/collections/all' }}">
+          <div class="reel-media">
+            {% assign video_src = block.settings.video_mp4 %}
+            {% if video_src == blank %}
+              {% assign video_asset = 'reel-0' | append: forloop.index | append: '.mp4' %}
+              {% assign video_src = video_asset | asset_url %}
+            {% endif %}
+            {% assign poster_src = block.settings.image | image_url: width: 800 %}
+            {% if block.settings.image == blank %}
+              {% assign poster_asset = 'collection-0' | append: forloop.index | append: '.jpg' %}
+              {% assign poster_src = poster_asset | asset_url %}
+            {% endif %}
+            <video loop muted playsinline data-autoplay-visible poster="{{ poster_src }}">
+              <source src="{{ video_src }}" type="video/mp4">
+            </video>
+          </div>
+          <div class="reel-overlay">
+            {% if block.settings.video_mp4 != blank or block.settings.show_play_icon %}
+              <div class="reel-badge">
+                {% render 'icon', icon: 'play' %}
+              </div>
+            {% else %}
+              <div></div>
+            {% endif %}
+            <div class="reel-content">
+              <h3 class="reel-title">{{ block.settings.title | default: 'COLLECTION' }}</h3>
+              <span class="reel-cta">SHOP NOW &rarr;</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Explore Collections",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_tag",
+      "label": "Section Subtitle/Tag",
+      "default": "CURATED SELECTION"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "EXPLORE COLLECTIONS"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection_card",
+      "name": "Collection 9:16 Card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Collection Title",
+          "default": "NEW ARRIVALS"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Collection Link"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Cover Image (Poster)"
+        },
+        {
+          "type": "url",
+          "id": "video_mp4",
+          "label": "Vertical Reel MP4 URL"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_play_icon",
+          "label": "Show Play Badge Icon",
+          "default": true
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Explore Collections",
+      "blocks": [
+        { "type": "collection_card", "settings": { "title": "NEW ARRIVALS" } },
+        { "type": "collection_card", "settings": { "title": "SIGNATURE" } },
+        { "type": "collection_card", "settings": { "title": "FESTIVE" } },
+        { "type": "collection_card", "settings": { "title": "BRIDAL" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

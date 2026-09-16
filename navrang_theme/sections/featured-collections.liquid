@@ -1,0 +1,123 @@
+<section class=" bg-white">
+  <div class=" px-4 ">
+
+    <!-- Heading -->
+    <div class="text-center py-8 ">
+      <h2 class="heading-section text-brand-primary mb-3">
+        {{ section.settings.title }}
+      </h2>
+      <div class="w-10 h-[1px] bg-brand-primary/30 mx-auto"></div>
+    </div>
+
+    <!-- Grid -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
+
+      {% if section.blocks.size > 0 %}
+
+        {% for block in section.blocks limit: 4 %}
+          {% assign collection = block.settings.collection %}
+          {% if collection != blank %}
+
+            <a
+              href="{{ collection.url }}"
+              class="group relative overflow-hidden rounded-xl aspect-[4/5]"
+              {{ block.shopify_attributes }}>
+
+              <!-- Image -->
+              {% if collection.image != blank %}
+                {{ collection.image | image_url: width: 600 | image_tag: class: 'absolute inset-0 w-full h-full object-cover transition-transform duration-[1000ms] ease-out group-hover:scale-105'
+                }}
+              {% else %}
+                <div class="absolute inset-0 bg-brand-rose-50"></div>
+              {% endif %}
+
+              <!-- Overlay -->
+              <div class="absolute inset-0 bg-gradient-to-t from-black/45 via-black/10 to-transparent"></div>
+
+              <!-- Content -->
+              <div class="absolute inset-x-0 bottom-0 p-4 sm:p-5 text-white">
+
+
+                <span class="block mt-1 text-xs uppercase tracking-[0.25em] ">
+                  {{ collection.title }}
+                </span>
+              </div>
+
+            </a>
+
+          {% endif %}
+        {% endfor %}
+
+      {% else %}
+
+        {% for collection in collections limit: 4 %}
+          <a href="{{ collection.url }}" class="group relative overflow-hidden rounded-xl aspect-[4/5]">
+
+            {% if collection.image != blank %}
+              {{ collection.image | image_url: width: 600 | image_tag: class: 'absolute inset-0 w-full h-full object-cover transition-transform duration-[1000ms] ease-out group-hover:scale-105'
+              }}
+            {% else %}
+              <div class="absolute inset-0 bg-brand-rose-50"></div>
+            {% endif %}
+
+            <div class="absolute inset-0 bg-gradient-to-t from-black/45 via-black/10 to-transparent"></div>
+
+            <div class="absolute inset-x-0 bottom-0 p-4 sm:p-5 text-white">
+
+              <span class="block mt-1 text-xs uppercase tracking-[0.25em] ">
+                {{ collection.title }}
+              </span>
+            </div>
+
+          </a>
+        {% endfor %}
+
+      {% endif %}
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+  {
+    "name": "Editorial Collections",
+    "max_blocks": 4,
+    "settings": [
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Heading",
+        "default": "Curated Collections"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "collection",
+        "name": "Collection",
+        "settings": [
+          {
+            "type": "collection",
+            "id": "collection",
+            "label": "Select collection"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Editorial Collections",
+        "blocks": [
+          {
+            "type": "collection"
+          }, {
+            "type": "collection"
+          }, {
+            "type": "collection"
+          }, {
+            "type": "collection"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

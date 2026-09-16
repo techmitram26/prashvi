@@ -1,0 +1,19 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-404",
+      "settings": {
+        "eyebrow": "Lost in the weave",
+        "heading": "This page has slipped away",
+        "text": "The page you are looking for may have moved or no longer exists. Let us help you find something beautiful.",
+        "show_search": true,
+        "search_placeholder": "Search sarees, collections and more",
+        "search_button": "Search",
+        "button_label": "Return home"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

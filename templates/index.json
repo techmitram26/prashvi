@@ -1,0 +1,347 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero_3": {
+      "type": "hero-video-grid",
+      "blocks": {
+        "image_p8MtxA": {
+          "type": "image",
+          "settings": {
+            "video_mp4": "https://cdn.shopify.com/videos/c/o/v/dd3896f56362466aac93767152b7b08a.mp4",
+            "image": "shopify://shop_images/SaveClip.App_572719773_17978548919927616_5095814672271762295_n.jpg"
+          }
+        },
+        "image_6yDKWC": {
+          "type": "image",
+          "settings": {
+            "video_mp4": "https://cdn.shopify.com/videos/c/o/v/647315125443477a8f343960eacd4732.mp4",
+            "image": "shopify://shop_images/SaveClip.App_773209362_18014011916927616_3298088345199545652_n.jpg"
+          }
+        },
+        "image_9mnWUB": {
+          "type": "image",
+          "settings": {
+            "video_mp4": "https://cdn.shopify.com/videos/c/o/v/d390948823d940b1bdf8f7bad1818160.mp4",
+            "image": "shopify://shop_images/SaveClip.App_569098396_17977506242927616_2023955525019465664_n.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_p8MtxA",
+        "image_6yDKWC",
+        "image_9mnWUB"
+      ],
+      "settings": {
+        "title": "Crafted with Passion, Designed with Imagination"
+      }
+    },
+    "video_slider_1": {
+      "type": "video-slider",
+      "blocks": {
+        "video_item_7ccEyd": {
+          "type": "video_item",
+          "settings": {
+            "video": "shopify://files/videos/SaveClip.App_AQNlIbR_Bx6FnbI-NW584Q6QNRwDE-H1NlnqaY-iQHFUzX4vP0hW0mGpJW-x2UupEBeuheM8QeG_MaKElCCpS-0H-zMCN_nQDNcg0KU.mp4",
+            "product": "",
+            "custom_title": ""
+          }
+        },
+        "video_item_BiwmiV": {
+          "type": "video_item",
+          "settings": {
+            "video": "shopify://files/videos/SaveClip.App_AQPbBSMsTBKVl0k9TQa-0moLK5BbHhsp8yW8A5vpSLBO9pHKJNDehLcd973eJO0jL-Vdy1gh7eAxjVIzFurkCt6ldmTervXzseeRcII.mp4",
+            "product": "",
+            "custom_title": ""
+          }
+        },
+        "video_item_VedVkD": {
+          "type": "video_item",
+          "settings": {
+            "video": "shopify://files/videos/SaveClip.App_AQMTtaOcL0LlpXPa0_9iI6zymLo3DLBFeErx0PIY5xl9GnDlFwE1F1vtjftOp_pWZPTtU3m3C760GLB-ePCEpcU49-sfn7xm4rnKKE4.mp4",
+            "product": "",
+            "custom_title": ""
+          }
+        },
+        "video_item_d4gPR7": {
+          "type": "video_item",
+          "settings": {
+            "video": "shopify://files/videos/SaveClip.App_AQMYytc3_CT5yPe091RlTTBBdR9TG9RtY42pYT3QYgWylo7rMp5EENT4W4Xt298fQIfTbEvT3SlVy-Bk8zd-UY2HikHoJO_laKj2Om8.mp4",
+            "product": "",
+            "custom_title": ""
+          }
+        },
+        "video_item_hKQXza": {
+          "type": "video_item",
+          "settings": {
+            "video": "shopify://files/videos/SaveClip.App_AQOp-g5lnVwscLyUSVMnAiNgjEyM0RjpGa4Ct-8x-iwwimGG-WM4v78ImPupk8zpBL189euphgRyKTFdVPigU22wogsyE-Ud2xeZRzw.mp4",
+            "product": "",
+            "custom_title": ""
+          }
+        },
+        "video_item_L4Xkhp": {
+          "type": "video_item",
+          "settings": {
+            "video": "shopify://files/videos/SaveClip.App_AQNY7rR2lQhdS6GEU41zDRYC5t_4TvN7Jj-uvfaFCntFfNrWfY6FjJJMoxGMDoF9xo11FJ8eptG3IgdUcPDO5frMteEVH9Ofdlt3DPg.mp4",
+            "product": "",
+            "custom_title": ""
+          }
+        }
+      },
+      "block_order": [
+        "video_item_7ccEyd",
+        "video_item_BiwmiV",
+        "video_item_VedVkD",
+        "video_item_d4gPR7",
+        "video_item_hKQXza",
+        "video_item_L4Xkhp"
+      ],
+      "settings": {
+        "heading": "Shop the Reel"
+      }
+    },
+    "hero_text": {
+      "type": "hero-text",
+      "settings": {
+        "title": "ROOTED IN TRADITION. MADE FOR TODAY.",
+        "description": "Celebrating India’s exquisite craftsmanship through timeless silhouettes, luxurious details, and contemporary elegance designed for the modern woman."
+      }
+    },
+    "best_seller_slider": {
+      "type": "best-seller-slider",
+      "settings": {
+        "heading": "The Signature Edit",
+        "collection": "best-sellers",
+        "limit": 10
+      }
+    },
+    "17701436259a0f51c8": {
+      "type": "apps",
+      "settings": {}
+    },
+    "story_grid_1": {
+      "type": "image-grid",
+      "settings": {
+        "title": "A Story in Every Stitch",
+        "subtitle": "Crafted to Inspire",
+        "image_1": "shopify://shop_images/SaveClip.App_774513623_18012854918927616_5187568527258616654_n.jpg",
+        "link_1": "",
+        "image_2": "shopify://shop_images/SaveClip.App_572233262_17978548907927616_5612767337168737131_n.jpg",
+        "link_2": "",
+        "link_3": ""
+      }
+    },
+    "featured_collections": {
+      "type": "featured-collections",
+      "blocks": {
+        "collection_RYgPMd": {
+          "type": "collection",
+          "settings": {
+            "collection": "best-sellers"
+          }
+        },
+        "collection_xiiPKr": {
+          "type": "collection",
+          "settings": {
+            "collection": "blouses"
+          }
+        },
+        "collection_VEQ8wr": {
+          "type": "collection",
+          "settings": {
+            "collection": "bridal-edit"
+          }
+        },
+        "collection_zRK6Vj": {
+          "type": "collection",
+          "settings": {
+            "collection": "festive-edit"
+          }
+        }
+      },
+      "block_order": [
+        "collection_RYgPMd",
+        "collection_xiiPKr",
+        "collection_VEQ8wr",
+        "collection_zRK6Vj"
+      ],
+      "custom_css": [],
+      "settings": {
+        "title": "Curated For You"
+      }
+    },
+    "multi_collection_sliders_1": {
+      "type": "multi-collection-sliders",
+      "settings": {
+        "heading_prefix": "",
+        "collection_list": [],
+        "limit": 10
+      }
+    },
+    "hero_2": {
+      "type": "hero",
+      "settings": {
+        "image": "shopify://shop_images/Aesthetic_Fashion_Brand_Website_Advertising_Header_Popups_jpg.jpg",
+        "title": "Crafted with Passion, Designed with Imagination",
+        "description": "Handcrafted outfits that add elegance, grace, and a touch of traditional artistry to your wardrobe.",
+        "button_text": "Shop the Collection",
+        "button_link": ""
+      }
+    },
+    "multi_collection_sliders_2": {
+      "type": "multi-collection-sliders",
+      "settings": {
+        "heading_prefix": "",
+        "collection_list": [
+          "festive-edit"
+        ],
+        "limit": 10
+      }
+    },
+    "hero_1": {
+      "type": "hero",
+      "settings": {
+        "image": "shopify://shop_images/Maroon_Gold_and_Red_Traditional_Handloom_Exhibition_Banner_Landscape-2.png",
+        "mobile_image": "shopify://shop_images/Maroon_Gold_and_Red_Traditional_Handloom_Exhibition_Banner_Landscape-2.png",
+        "title": "Crafted with Passion, Designed with Imagination",
+        "description": "Handcrafted outfits that add elegance, grace, and a touch of traditional artistry to your wardrobe.",
+        "button_text": "Shop the Collection",
+        "button_link": ""
+      }
+    },
+    "story_grid_2": {
+      "type": "image-grid",
+      "settings": {
+        "title": "The Art Behind Prashvi",
+        "subtitle": "Made With Meaning",
+        "image_1": "shopify://shop_images/SaveClip.App_772853769_18012503012927616_4812347676275233341_n.jpg",
+        "link_1": "",
+        "image_2": "shopify://shop_images/SaveClip.App_573030368_17978619623927616_3807212457850552733_n.jpg",
+        "link_2": ""
+      }
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "blocks": {
+        "testimonial_1": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Absolutely love my new lehenga! The quality is amazing and the colors are so vibrant.",
+            "author_name": "Sneha",
+            "author_location": "New Delhi"
+          }
+        },
+        "testimonial_2": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "The custom outfits were the highlight of our wedding. So beautiful and unique!",
+            "author_name": "Rahul",
+            "author_location": "Mumbai"
+          }
+        },
+        "testimonial_3": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "PRASHVI THE LABEL outfits are my go-to choice for every occasion. Always a hit!",
+            "author_name": "Priya",
+            "author_location": "Bangalore"
+          }
+        },
+        "testimonial_4": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "The attention to detail in these handmade garments is incredible. I feel so elegant wearing them.",
+            "author_name": "Anjali",
+            "author_location": "Pune"
+          }
+        },
+        "testimonial_MJUTMC": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Absolutely love my new outfit! The quality of the fabric is amazing and the design is so beautiful.",
+            "author_name": "Sneha",
+            "author_location": "New Delhi"
+          }
+        },
+        "testimonial_5": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Great collection! The sustainable approach is what drew me in, and the products didn't disappoint.",
+            "author_name": "Vikram",
+            "author_location": "Jaipur"
+          }
+        },
+        "testimonial_6": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "I ordered a personalized set for my sister's baby shower. It was the most talked-about gift!",
+            "author_name": "Megha",
+            "author_location": "Hyderabad"
+          }
+        },
+        "testimonial_7": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Elegant and sturdy. You can tell real passion went into making these. Highly recommended!",
+            "author_name": "Karan",
+            "author_location": "Chandigarh"
+          }
+        },
+        "testimonial_8": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Finally found a brand that balances traditional craft with modern aesthetics perfectly.",
+            "author_name": "Sonal",
+            "author_location": "Kolkata"
+          }
+        },
+        "testimonial_9": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "The packaging was minimal and eco-friendly. The outfits look even better in person!",
+            "author_name": "Arjun",
+            "author_location": "Chennai"
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_1",
+        "testimonial_2",
+        "testimonial_3",
+        "testimonial_4",
+        "testimonial_MJUTMC",
+        "testimonial_5",
+        "testimonial_6",
+        "testimonial_7",
+        "testimonial_8",
+        "testimonial_9"
+      ],
+      "settings": {
+        "title": "Cherished by Many",
+        "subtitle": "The voice & experiences that make Prashvi truly special."
+      }
+    }
+  },
+  "order": [
+    "hero_3",
+    "video_slider_1",
+    "hero_text",
+    "best_seller_slider",
+    "17701436259a0f51c8",
+    "story_grid_1",
+    "featured_collections",
+    "multi_collection_sliders_1",
+    "hero_2",
+    "multi_collection_sliders_2",
+    "hero_1",
+    "story_grid_2",
+    "testimonials"
+  ]
+}

@@ -1,0 +1,279 @@
+<style>
+  .not-found-page {
+    --not-found-primary: var(--brand-primary, #9d542a);
+    --not-found-secondary: var(--brand-secondary, #fdf2e1);
+    min-height: calc(100vh - 10rem);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    position: relative;
+    padding: 4rem 1.25rem 5rem;
+    background:
+      radial-gradient(circle at 8% 18%, rgba(157, 84, 42, 0.09) 0 5rem, transparent 5.1rem),
+      radial-gradient(circle at 94% 82%, rgba(157, 84, 42, 0.08) 0 7rem, transparent 7.1rem),
+      linear-gradient(145deg, #fff 0%, var(--not-found-secondary) 100%);
+  }
+
+  .not-found-page::before,
+  .not-found-page::after {
+    content: "";
+    position: absolute;
+    width: 12rem;
+    height: 12rem;
+    border: 1px solid rgba(157, 84, 42, 0.2);
+    transform: rotate(45deg);
+    pointer-events: none;
+  }
+
+  .not-found-page::before {
+    left: -7rem;
+    top: 22%;
+  }
+
+  .not-found-page::after {
+    right: -7rem;
+    bottom: 12%;
+  }
+
+  .not-found-card {
+    width: min(100%, 48rem);
+    position: relative;
+    z-index: 1;
+    text-align: center;
+  }
+
+  .not-found-code {
+    margin: 0;
+    color: var(--not-found-primary);
+    font-size: clamp(6.5rem, 22vw, 12rem);
+    font-weight: 800;
+    letter-spacing: -0.09em;
+    line-height: 0.75;
+    opacity: 0.13;
+    user-select: none;
+  }
+
+  .not-found-content {
+    margin-top: clamp(-1.5rem, -3vw, -0.75rem);
+  }
+
+  .not-found-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 1rem;
+    color: var(--not-found-primary);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .not-found-eyebrow::before,
+  .not-found-eyebrow::after {
+    content: "";
+    width: 2.25rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.45;
+  }
+
+  .not-found-title {
+    margin: 0;
+    color: var(--brand-text, #1a1a1a);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.12;
+  }
+
+  .not-found-copy {
+    max-width: 35rem;
+    margin: 1.25rem auto 0;
+    color: rgba(26, 26, 26, 0.72);
+    font-size: clamp(0.95rem, 2vw, 1.1rem);
+    line-height: 1.75;
+  }
+
+  .not-found-search {
+    max-width: 33rem;
+    margin: 2rem auto 0;
+    display: flex;
+    align-items: center;
+    padding: 0.35rem;
+    border: 1px solid rgba(157, 84, 42, 0.22);
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 0.75rem 2.5rem rgba(88, 48, 25, 0.08);
+  }
+
+  .not-found-search:focus-within {
+    outline: 2px solid rgba(157, 84, 42, 0.25);
+    outline-offset: 3px;
+  }
+
+  .not-found-search svg {
+    flex: none;
+    width: 1.15rem;
+    height: 1.15rem;
+    margin-left: 0.9rem;
+    color: var(--not-found-primary);
+  }
+
+  .not-found-search input {
+    min-width: 0;
+    flex: 1;
+    border: 0;
+    padding: 0.75rem;
+    background: transparent;
+    color: var(--brand-text, #1a1a1a);
+    font: inherit;
+    font-size: 0.875rem;
+    outline: 0;
+  }
+
+  .not-found-search button,
+  .not-found-home {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--not-found-primary);
+    border-radius: 999px;
+    background: var(--not-found-primary);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+  }
+
+  .not-found-search button {
+    flex: none;
+    min-height: 2.75rem;
+    padding: 0.65rem 1.2rem;
+    cursor: pointer;
+  }
+
+  .not-found-home {
+    min-height: 3rem;
+    margin-top: 1.25rem;
+    padding: 0.75rem 1.6rem;
+    background: transparent;
+    color: var(--not-found-primary);
+  }
+
+  .not-found-search button:hover,
+  .not-found-home:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0.65rem 1.25rem rgba(88, 48, 25, 0.15);
+  }
+
+  .not-found-home:hover {
+    background: var(--not-found-primary);
+    color: #fff;
+  }
+
+  @media (max-width: 479px) {
+    .not-found-page {
+      padding-top: 3.25rem;
+    }
+
+    .not-found-search {
+      border-radius: 1.25rem;
+      flex-wrap: wrap;
+      padding: 0.45rem;
+    }
+
+    .not-found-search input {
+      width: calc(100% - 3rem);
+    }
+
+    .not-found-search button {
+      width: 100%;
+      margin-top: 0.25rem;
+    }
+  }
+</style>
+
+<section class="not-found-page" aria-labelledby="not-found-title">
+  <div class="not-found-card">
+    <p class="not-found-code" aria-hidden="true">404</p>
+
+    <div class="not-found-content">
+      <div class="not-found-eyebrow">{{ section.settings.eyebrow | escape }}</div>
+      <h1 class="not-found-title" id="not-found-title">{{ section.settings.heading | escape }}</h1>
+      <p class="not-found-copy">{{ section.settings.text | escape }}</p>
+
+      {% if section.settings.show_search %}
+        <form action="{{ routes.search_url }}" method="get" role="search" class="not-found-search">
+          <svg aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21 21-4.35-4.35m2.35-5.65a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/>
+          </svg>
+          <label class="sr-only" for="not-found-search-{{ section.id }}">Search our store</label>
+          <input
+            id="not-found-search-{{ section.id }}"
+            type="search"
+            name="q"
+            placeholder="{{ section.settings.search_placeholder | escape }}"
+            autocomplete="off"
+          >
+          <button type="submit">{{ section.settings.search_button | escape }}</button>
+        </form>
+      {% endif %}
+
+      <a class="not-found-home" href="{{ routes.root_url }}">
+        {{ section.settings.button_label | escape }}
+      </a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "404 page",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Lost in the weave"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "This page has slipped away"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "The page you are looking for may have moved or no longer exists. Let us help you find something beautiful."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "label": "Show search",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "search_placeholder",
+      "label": "Search placeholder",
+      "default": "Search products, collections and more"
+    },
+    {
+      "type": "text",
+      "id": "search_button",
+      "label": "Search button label",
+      "default": "Search"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Home button label",
+      "default": "Return home"
+    }
+  ]
+}
+{% endschema %}

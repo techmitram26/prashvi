@@ -1,0 +1,106 @@
+<section class="lookbook-section" id="lookbook">
+  <div class="lookbook-grid-container">
+    <div class="lookbook-intro">
+      <span class="section-tag">{{ section.settings.section_tag | default: 'CAMPAIGN LOOKBOOK' }}</span>
+      <h2 class="section-title">{{ section.settings.title | default: 'LOOKBOOK' }}</h2>
+      <p class="lookbook-desc">{{ section.settings.description | default: 'Where tradition meets contemporary elegance.' }}</p>
+      {% if section.settings.link_text != blank %}
+        <a href="{{ section.settings.link_url | default: '/collections/all' }}" class="btn-link">
+          {{ section.settings.link_text | uppercase }} &rarr;
+        </a>
+      {% endif %}
+    </div>
+
+    <div class="lookbook-cards-grid">
+      {% for block in section.blocks %}
+        <div class="lookbook-card portrait-9-16" {{ block.shopify_attributes }}>
+          {% if block.settings.video_mp4 != blank %}
+            <video loop muted playsinline data-autoplay-visible poster="{% if block.settings.image != blank %}{{ block.settings.image | image_url: width: 800 }}{% else %}{{ 'lookbook-0' | append: forloop.index | append: '.jpg' | asset_url }}{% endif %}">
+              <source src="{{ block.settings.video_mp4 }}" type="video/mp4">
+            </video>
+          {% elsif block.settings.image != blank %}
+            <img src="{{ block.settings.image | image_url: width: 800 }}" alt="{{ block.settings.title | escape }}" loading="lazy">
+          {% else %}
+            <img src="{{ 'lookbook-0' | append: forloop.index | append: '.jpg' | asset_url }}" alt="Lookbook" loading="lazy">
+          {% endif %}
+          <div class="lookbook-card-info">
+            <span class="lookbook-card-title">{{ block.settings.title | default: 'Heritage Ensemble' }}</span>
+            <span class="btn-link" style="color:#fff;">{% if block.settings.video_mp4 != blank %}REEL{% else %}VIEW{% endif %}</span>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Lookbook Section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_tag",
+      "label": "Tagline",
+      "default": "CAMPAIGN LOOKBOOK"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "LOOKBOOK"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Where tradition meets contemporary elegance."
+    },
+    {
+      "type": "text",
+      "id": "link_text",
+      "label": "CTA Link Text",
+      "default": "EXPLORE LOOKBOOK"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "CTA Link URL"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "lookbook_item",
+      "name": "Lookbook Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Royal Silhouette"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image (Poster)"
+        },
+        {
+          "type": "url",
+          "id": "video_mp4",
+          "label": "Optional Vertical Reel MP4 URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Lookbook Section",
+      "blocks": [
+        { "type": "lookbook_item", "settings": { "title": "Royal Heritage Anarkali" } },
+        { "type": "lookbook_item", "settings": { "title": "Contemporary Zardozi" } },
+        { "type": "lookbook_item", "settings": { "title": "Ivory Hand-embroidered Lehenga" } },
+        { "type": "lookbook_item", "settings": { "title": "Modern Festive Kurta Set" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

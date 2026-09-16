@@ -1,0 +1,112 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "about-navrang",
+      "blocks": {
+        "sig1": {
+          "type": "signature",
+          "settings": {
+            "title": "The Banarasi Atelier",
+            "description": "Woven opulence. Saturated silks. Regal intricacy.",
+            "image": "shopify://shop_images/4_cc278c77-425b-4206-a48b-09cb99bcbefb.png"
+          }
+        },
+        "sig2": {
+          "type": "signature",
+          "settings": {
+            "title": "Gajji Heritage",
+            "description": "Dense, luminous, unapologetically royal.",
+            "image": "shopify://shop_images/9_1.png"
+          }
+        },
+        "sig3": {
+          "type": "signature",
+          "settings": {
+            "title": "The Tissue Diaries",
+            "description": "Whispers of light. Sheer luminosity. Modern softness.",
+            "image": "shopify://shop_images/7_1.png"
+          }
+        },
+        "sig4": {
+          "type": "signature",
+          "settings": {
+            "title": "Silk Statement",
+            "description": "Structure, fluidity, authority.",
+            "image": "shopify://shop_images/10_f478cc83-97cd-4f19-8117-0b335e530ade.png"
+          }
+        },
+        "sig5": {
+          "type": "signature",
+          "settings": {
+            "title": "The Handloom Vault",
+            "description": "Ikat. Tussar. Weaves untouched by time.",
+            "image": "shopify://shop_images/3_d37e74fd-6f7c-4a5b-b9f4-b2d4ed4ea23d.png"
+          }
+        },
+        "occ1": {
+          "type": "occasion",
+          "settings": {
+            "title": "The Wedding Edit",
+            "description": "Heirlooms in the making. Bridal silks that will outlive seasons."
+          }
+        },
+        "occ2": {
+          "type": "occasion",
+          "settings": {
+            "title": "Reception & Cocktail",
+            "description": "Sculpted drapes. Subtle shimmer. Controlled glamour."
+          }
+        },
+        "occ3": {
+          "type": "occasion",
+          "settings": {
+            "title": "Festive Glam",
+            "description": "Illuminated textures. Gotta. Zari. Celebration without excess."
+          }
+        },
+        "occ4": {
+          "type": "occasion",
+          "settings": {
+            "title": "Party Stoppers",
+            "description": "Bold silhouettes. Quiet confidence."
+          }
+        },
+        "occ5": {
+          "type": "occasion",
+          "settings": {
+            "title": "Office Elegance",
+            "description": "Understated luxury. Authority without noise."
+          }
+        }
+      },
+      "block_order": [
+        "sig1",
+        "sig2",
+        "sig3",
+        "sig4",
+        "sig5",
+        "occ1",
+        "occ2",
+        "occ3",
+        "occ4",
+        "occ5"
+      ],
+      "settings": {
+        "house_image": "shopify://shop_images/2_42307d43-96c9-472f-be78-2a56630d392b.png",
+        "woman_image": "shopify://shop_images/1_beb57d04-d19a-4f64-86df-28b6bf092089.png"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

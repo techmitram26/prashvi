@@ -1,0 +1,38 @@
+<section class="bg-white py-4 px-4">
+  <div class="max-w-4xl mx-auto text-center">
+    {% if section.settings.title != blank %}
+      <h1 class="text-brand-primary text-2xl md:text-4xl font-serif font-bold mb-3">
+        {{ section.settings.title }}
+      </h1>
+    {% endif %}
+    {% if section.settings.description != blank %}
+      <div class="text-brand-text/80 text-sm md:text-lg font-medium leading-relaxed max-w-3xl mx-auto">
+        {{ section.settings.description }}
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+  {
+    "name": "Hero Text",
+    "settings": [
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Heading",
+        "default": "PRASHVI THE LABEL"
+      }, {
+        "type": "textarea",
+        "id": "description",
+        "label": "Description",
+        "default": "Shop party wear, casual wear, wedding & festive outfits online at PRASHVI THE LABEL. Explore stylish designer ethnic wear at affordable prices with premium quality."
+      }
+    ],
+    "presets": [
+      {
+        "name": "Hero Text"
+      }
+    ]
+  }
+{% endschema %}

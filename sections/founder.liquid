@@ -1,0 +1,100 @@
+<section class="py-12 bg-white relative overflow-hidden border-t border-brand-secondary/20">
+  <div class="container mx-auto px-4 max-w-6xl">
+    <div class="flex flex-col lg:flex-row items-center gap-10 lg:gap-20">
+
+      <!-- Founder Image -->
+      <div class="w-full lg:w-5/12 relative">
+        <div class="relative z-10 rounded-[2rem] overflow-hidden shadow-xl aspect-[4/5] lg:h-[500px]">
+          {% if section.settings.image != blank %}
+            {{ section.settings.image | image_url: width: 800 | image_tag: class: 'w-full h-full object-cover transform hover:scale-105 transition-transform duration-700' }}
+          {% else %}
+            <div class="w-full h-full bg-brand-secondary/10 flex items-center justify-center">
+              <span class="text-brand-primary/50 font-serif italic text-lg text-center p-8">The creator behind PRASHVI THE LABEL</span>
+            </div>
+          {% endif %}
+        </div>
+        <!-- Decorative elements -->
+        <div class="absolute -top-4 -left-4 w-24 h-24 bg-brand-primary/5 rounded-full blur-2xl -z-0"></div>
+        <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-brand-secondary/20 rounded-full blur-2xl -z-0"></div>
+
+        <!-- Compact Quote Badge -->
+        <div class="absolute -bottom-4 left-8 bg-brand-bg px-5 py-3 rounded-xl shadow-lg z-20 hidden md:block border border-brand-secondary/30">
+          <p class="text-brand-primary font-serif italic text-sm leading-tight">
+            "Every drape tells a story."
+          </p>
+        </div>
+      </div>
+
+      <!-- Founder Content -->
+      <div class="w-full lg:w-7/12">
+        <div class="max-w-xl">
+          <div class="inline-flex items-center px-3 py-1 rounded-full bg-brand-secondary/20 text-brand-primary text-[10px] font-bold uppercase tracking-widest mb-4">
+            <span class="mr-2 h-1 w-1 bg-brand-primary rounded-full"></span>
+            The Story Behind the Brand
+          </div>
+          <h2 class="text-3xl md:text-4xl font-bold text-brand-primary mb-5 leading-tight">
+            {{ section.settings.heading }}
+          </h2>
+          <div class="prose prose-sm prose-rosy text-brand-text/80 leading-relaxed mb-8">
+            {{ section.settings.story }}
+          </div>
+
+          <div class="flex items-center gap-6 pt-6 border-t border-brand-secondary/20">
+            <div>
+              <p class="font-serif text-xl text-brand-text font-bold leading-none mb-1">{{ section.settings.founder_name }}</p>
+              <p class="text-[10px] text-brand-primary font-bold tracking-widest uppercase">Founder & Creative Lead</p>
+            </div>
+            {% if section.settings.signature != blank %}
+              <div class="h-8 w-px bg-brand-secondary"></div>
+              <div class="font-serif italic text-2xl text-brand-primary/30 select-none">
+                {{ section.settings.signature }}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+{% schema %}
+  {
+    "name": "Founder Story",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "image",
+        "label": "Founder Image"
+      },
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading",
+        "default": "Crafting Elegance, One Drape at a Time"
+      },
+      {
+        "type": "richtext",
+        "id": "story",
+        "label": "Founder Story",
+        "default": "<p>PRASHVI THE LABEL began as a personal journey of rediscovering the timeless art of Indian textiles. What started with a passion for weaves has grown into a community of handcrafted elegance.</p><p>We believe in the beauty of traditional craftsmanship, the grace of couture silhouettes, and the timeless appeal of artisanal textiles in a fast-paced world.</p>"
+      },
+      {
+        "type": "text",
+        "id": "founder_name",
+        "label": "Founder Name",
+        "default": "Loveleen"
+      }, {
+        "type": "text",
+        "id": "signature",
+        "label": "Signature Text",
+        "default": "Loveleen"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Founder Story"
+      }
+    ]
+  }
+{% endschema %}

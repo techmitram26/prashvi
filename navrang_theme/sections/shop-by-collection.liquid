@@ -1,0 +1,80 @@
+<section class="shop-by-collection">
+  <div class="px-6">
+
+    <!-- Header -->
+    <div class="flex items-center justify-center gap-3 py-6">
+      <h2 class="heading-section text-brand-primary leading-tight">
+        {% if section.settings.title != blank %}
+          {{ section.settings.title }}
+        {% else %}
+          {{ section.settings.heading_prefix }} {{ collections[section.settings.collection].title | default: 'Collection' }}
+        {% endif %}
+      </h2>      
+    </div>
+
+    <!-- Products Slider -->
+    <div class="flex gap-2 overflow-x-auto scroll-smooth snap-x snap-mandatory no-scrollbar pb-6 ">
+
+      {% assign collection_handle = section.settings.collection %}
+      {% if collection_handle == blank %}
+        {% assign collection = collections['all'] %}
+      {% else %}
+        {% assign collection = collections[collection_handle] %}
+      {% endif %}
+
+      {% if collection != blank %}
+        {% for product in collection.products limit: section.settings.limit %}
+          <div class="min-w-[70%] sm:min-w-[40%] md:min-w-[30%] lg:min-w-[20%] snap-start">
+            {% render 'product-card', product: product %}
+          </div>
+        {% endfor %}
+      {% else %}
+        {% for i in (1..section.settings.limit) %}
+          <div class="min-w-[70%] sm:min-w-[40%] md:min-w-[30%] lg:min-w-[20%] snap-start">
+             <div class="bg-brand-offwhite rounded-2xl sm:rounded-3xl p-4 border border-brand-rose-50 aspect-[3/4] animate-pulse"></div>
+          </div>
+        {% endfor %}
+      {% endif %}
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Shop by Collection",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading_prefix",
+      "label": "Heading Prefix",
+      "default": "Shop by"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading (Override)",
+      "info": "Leave blank to use Prefix + Collection Title"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "min": 1,
+      "max": 20,
+      "step": 1,
+      "label": "Product Limit",
+      "default": 10
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop by Collection"
+    }
+  ]
+}
+{% endschema %}

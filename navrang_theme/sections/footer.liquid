@@ -1,0 +1,202 @@
+<footer class="bg-brand-bg border-t border-brand-secondary/40 pt-10 pb-28 lg:pb-10">
+  <!-- Mobile Footer Layout -->
+  <div class="lg:hidden">
+    <div class="container mx-auto px-6 max-w-4xl ">
+      <!-- Brand Header -->
+      <div class="flex flex-col items-center justify-center mb-4">
+        <a href="{{ routes.root_url }}" title="Home" class="block mb-2">
+          {%- if section.settings.logo != blank -%}
+            <img
+              src="{{ section.settings.logo | image_url: width: 300 }}"
+              alt="{{ shop.name }}"
+              style="height: {{ section.settings.logo_height_mobile }}px;"
+              class="w-auto"
+              loading="lazy"
+            >
+          {%- elsif settings.logo != blank -%}
+            <img
+              src="{{ settings.logo | image_url: width: 300 }}"
+              alt="{{ shop.name }}"
+              style="height: {{ section.settings.logo_height_mobile }}px;"
+              class="w-auto"
+              loading="lazy"
+            >
+          {%- else -%}
+            <h3 class="text-xl font-bold text-brand-primary tracking-[0.2em]">NAVRANG</h3>
+          {%- endif -%}
+        </a>
+        <p class="text-brand-text/80 text-xs">Handmade sarees, crafted with love in India.</p>
+      </div>
+      <!-- Trust Badges -->
+      <div class="flex flex-wrap justify-center gap-2 md:gap-4 py-4 border-y border-brand-secondary/30">
+        <div class="flex items-center gap-1 text-brand-text/60">
+          <svg class="w-4 h-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+          <span class="text-[10px] font-medium tracking-tight">Handmade</span>
+        </div>
+        <div class="flex items-center gap-1 text-brand-text/60">
+          <svg class="w-4 h-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+          <span class="text-[10px] font-medium tracking-tight">Secure Payments</span>
+        </div>
+        <div class="flex items-center gap-1 text-brand-text/60">
+          <svg class="w-4 h-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+          <span class="text-[10px] font-medium tracking-tight">Pan-India Shipping</span>
+        </div>
+      </div>
+      <!-- Links List -->
+      <div class="grid grid-cols-2 gap-4 py-4">
+
+        <div class="flex flex-col justify-start items-start px-6">
+          <h4 class="text-brand-primary text-[10px] font-bold tracking-[0.2em] uppercase my-3">
+            SHOP ALL
+          </h4>
+
+          <ul class="space-y-2">
+            <li>
+              <a href="{{ routes.all_products_collection_url }}" title="All Products"
+                class="text-xs text-brand-text/80 hover:text-brand-primary transition-colors inline-flex items-center group">
+                All Products
+              </a>
+            </li>
+            {% for collection in collections %}
+            {% if collection.all_products_count > 0 %}
+            <li>
+              <a href="{{ collection.url }}" title="{{ collection.title | escape }}"
+                class="text-xs text-brand-text/80 hover:text-brand-primary transition-colors inline-flex items-center group">
+                {{ collection.title }}
+              </a>
+            </li>
+            {% endif %}
+            {% endfor %}
+          </ul>
+        </div>
+        <div class="flex flex-col justify-start items-start px-6">
+          <h4 class="text-brand-primary text-[10px] font-bold tracking-[0.2em] uppercase my-3">QUICK LINKS</h4>
+          <ul class="space-y-2">
+            {% for link in linklists[section.settings.footer_links].links %}
+            <li>
+              <a href="{{ link.url }}" title="{{ link.title | escape }}"
+                class="text-xs text-brand-text/80 hover:text-brand-primary transition-colors inline-flex items-center group">
+                {{ link.title }}
+              </a>
+            </li>
+            {% endfor %}
+            {% if linklists[section.settings.footer_links] == blank %}
+            <li><a href="/pages/about-us" title="About Us"
+                class="text-xs text-brand-text/80 hover:text-brand-primary transition-colors">About Us</a></li>
+            <li><a href="/pages/contact" title="Contact Us"
+                class="text-xs text-brand-text/80 hover:text-brand-primary transition-colors">Contact Us</a></li>
+            <li><a href="/policies/privacy-policy" title="Privacy Policy"
+                class="text-xs text-brand-text/80 hover:text-brand-primary transition-colors">Privacy Policy</a></li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+      <!-- Newsletter -->
+      <div class="mb-8 pt-6 border-t border-brand-secondary/40">
+        <div class="text-center mb-5">
+          <h4 class="text-brand-primary text-sm font-bold mb-1">Get 10% off your first order</h4>
+          <p class="text-brand-text/80 text-[12px] uppercase tracking-widest font-medium">New launches & exclusive offers</p>
+        </div>
+        
+        {% form 'customer', class: 'relative mb-2 max-w-md mx-auto' %}
+          <div class="flex items-center bg-brand-bg border border-brand-secondary/40 rounded-full p-1 focus-within:ring-2 focus-within:ring-brand-primary/10 transition-all">
+            <input 
+              type="email" 
+              name="contact[email]" 
+              placeholder="Your email address" 
+              class="flex-1 px-4 py-1.5 text-xs bg-transparent border-none focus:outline-none placeholder-brand-text/40"
+              required
+            >
+            <button type="submit" class="bg-brand-primary text-white text-[11px] font-bold uppercase tracking-widest px-5 py-2 rounded-full hover:opacity-90 transition-opacity shrink-0">
+              Join
+            </button>
+          </div>
+          {% if form.posted_successfully? %}
+            <p class="text-center text-[11px] text-brand-text/80 mt-2 flex items-center justify-center gap-1">
+              <svg class="w-3 h-3 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+              Check your inbox ✨
+            </p>
+          {% endif %}
+        {% endform %}
+      </div>
+      <!-- Instagram -->
+      <div class="mb-8 max-w-md mx-auto">
+        <a href="https://www.instagram.com/navrangdrapes" target="_blank" title="Follow us on Instagram" class="flex items-center justify-between p-3 bg-brand-bg border border-brand-secondary/40 rounded-xl group hover:border-brand-primary/20 transition-all">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-gradient-to-tr from-[#FFB700] via-brand-primary to-[#9C27B0] flex items-center justify-center text-white shrink-0">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.791-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.209-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </div>
+            <div>
+              <h5 class="text-[13px] font-bold text-brand-text">Follow us on Instagram</h5>
+              <p class="text-[11px] text-brand-text/60">@navrangdrapes</p>
+            </div>
+          </div>
+          <svg class="w-4 h-4 text-brand-text/40 group-hover:text-brand-primary transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+        </a>
+      </div>
+      <!-- Bottom Bar -->
+      <div class="text-center opacity-70">
+        <p class="text-brand-text/80 text-[10px] mb-3">
+          © {{ 'now' | date: "%Y" }} Navrang · Made with love 🇮🇳
+        </p>
+        <div class="flex justify-center gap-4 text-[11px] font-medium text-brand-text/80">
+          <a href="/policies/privacy-policy" title="Privacy Policy" class="hover:text-brand-primary transition-colors">Privacy</a>
+          <a href="/policies/terms-of-service" title="Terms of Service" class="hover:text-brand-primary transition-colors">Terms</a>
+          <a href="/policies/refund-policy" title="Refund Policy" class="hover:text-brand-primary transition-colors">Refunds</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Desktop Footer Layout -->
+  <div class="hidden lg:block">
+    {% render 'footer-desktop' %}
+  </div>
+</footer>
+
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo image"
+    },
+    {
+      "type": "range",
+      "id": "logo_height",
+      "label": "Logo height",
+      "min": 20,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "logo_height_mobile",
+      "label": "Mobile logo height",
+      "min": 10,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Main Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "link_list",
+      "id": "footer_links",
+      "label": "Help & Policies Menu",
+      "default": "footer"
+    }
+  ]
+}
+{% endschema %}
+

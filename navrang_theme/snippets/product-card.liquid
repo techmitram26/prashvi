@@ -1,0 +1,80 @@
+<div class="group h-full flex flex-col bg-brand-bg duration-500">
+
+  <!-- Make card clickable -->
+  <a href="{{ product.url }}" title="{{ product.title | escape }}" class=" flex flex-col">
+
+    <!-- Image -->
+    <div class="relative rounded-xl aspect-[3/5] overflow-hidden mb-2 bg-brand-secondary/20">
+
+      {% if product.featured_image %}
+        {{ product.featured_image | image_url: width: 800 | image_tag: class: 'w-full h-full object-cover transition-opacity duration-500 md:group-hover:opacity-0' }}
+        
+        {% if product.images.size > 1 %}
+          {{ product.images[1] | image_url: width: 800 | image_tag: class: 'absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500 md:group-hover:opacity-100' }}
+        {% endif %}
+      {% else %}
+        {{ 'product-1' | placeholder_svg_tag: 'w-full h-full object-cover bg-gray-100' }}
+      {% endif %}
+
+      {% unless product.available %}
+        <div class="absolute bottom-0 left-0 right-0 bg-black/90 z-10 flex items-center justify-center py-2 pointer-events-none">
+          <span class="text-white text-xs font-bold tracking-[0.2em] uppercase">
+            Sold Out
+          </span>
+        </div>
+      {% endunless %}
+
+      <!-- Top Badges -->
+      <div class="absolute top-3 left-3 flex gap-2">
+        {% if product.tags contains 'bestseller' %}
+          <span class="bg-white text-brand-text text-xs font-bold px-3 py-1 rounded-full tracking-widest">
+            BESTSELLER
+          </span>
+        {% endif %}
+      </div>
+
+      {% if product.compare_at_price > product.price %}
+        {% assign discount = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price %}
+        <span class="absolute top-3 right-3 bg-brand-secondary text-brand-primary text-xs font-bold px-3 py-1 rounded-full">
+          {{ discount | round }}% OFF
+        </span>
+      {% endif %}
+    </div>
+
+    <!-- Content -->
+    <div class="flex-grow">
+      <h3 class="text-sm text-brand-text mb-1 group-hover:text-brand-primary transition-colors font-medium 
+           truncate whitespace-nowrap overflow-hidden">
+
+        {{ product.title }}
+      </h3>
+
+
+      <!-- Price -->
+      <div class="flex justify-between items-baseline gap-2 mb-1 flex-wrap ">
+        <div>
+          <span class="price-base text-brand-text font-semibold text-sm">
+            ₹{{ product.price | money_without_currency | remove: '.00' }}</span>
+          {% if product.compare_at_price > product.price %}
+            <span class="price-small text-brand-text-light font-semibold text-xs line-through">
+              ₹{{ product.compare_at_price | money_without_currency | remove: '.00' }}</span>
+          {% endif %}
+        </div>
+
+
+      </div>
+      
+    </div>
+  </a>
+
+<!-- Add to Cart -->
+{% comment %} <form method="post" action="/cart/add" class="mt-auto" onsubmit="window.addToCart(event)">
+        <input type="hidden" name="id" value="{{ product.variants.first.id }}">
+        <button
+          type="submit"
+          class="w-full border border-brand-primary text-brand-primary btn-text-small p-2 tracking-widest hover:bg-brand-primary hover:text-white transition-all duration-300"
+        >
+          ADD TO CART
+        </button>
+  </form> {% endcomment %}
+</div>

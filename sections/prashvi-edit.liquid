@@ -1,0 +1,72 @@
+<section class="editorial-dark-section" id="editorial">
+  <div class="editorial-container">
+    <div class="editorial-media-wrapper">
+      {% if section.settings.image != blank %}
+        <img src="{{ section.settings.image | image_url: width: 1200 }}" alt="{{ section.settings.title | escape }}" loading="lazy">
+      {% else %}
+        <img src="{{ 'edit-banner.jpg' | asset_url }}" alt="The Prashvi Edit" loading="lazy">
+      {% endif %}
+      <button class="play-button-circular play-film-trigger" data-video-src="{{ section.settings.video_url | default: 'assets/edit-film.mp4' }}" aria-label="Watch the film">
+        {% render 'icon', icon: 'play' %}
+      </button>
+    </div>
+
+    <div class="editorial-text-content">
+      <span class="section-tag">{{ section.settings.tag | default: 'CINEMATIC ESSAY' }}</span>
+      <h2 class="editorial-title">{{ section.settings.title | default: 'THE PRASHVI EDIT' }}</h2>
+      <p class="editorial-desc">"{{ section.settings.description | default: 'A celebration of craftsmanship, femininity and modern luxury.' }}"</p>
+      {% if section.settings.btn_label != blank %}
+        <button class="btn-primary btn-light play-film-trigger" data-video-src="{{ section.settings.video_url | default: 'assets/edit-film.mp4' }}">
+          {{ section.settings.btn_label | uppercase }}
+        </button>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "The Prashvi Edit",
+  "settings": [
+    {
+      "type": "text",
+      "id": "tag",
+      "label": "Section Tagline",
+      "default": "CINEMATIC ESSAY"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading Title",
+      "default": "THE PRASHVI EDIT"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Editorial Description",
+      "default": "A celebration of craftsmanship, femininity and modern luxury."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Editorial Banner Image"
+    },
+    {
+      "type": "url",
+      "id": "video_url",
+      "label": "Campaign Film Video MP4 URL"
+    },
+    {
+      "type": "text",
+      "id": "btn_label",
+      "label": "Button Label",
+      "default": "WATCH THE FILM"
+    }
+  ],
+  "presets": [
+    {
+      "name": "The Prashvi Edit"
+    }
+  ]
+}
+{% endschema %}

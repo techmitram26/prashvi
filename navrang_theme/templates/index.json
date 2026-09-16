@@ -1,0 +1,236 @@
+{
+  "sections": {
+    "video_slider_1": {
+      "type": "video-slider",
+      "blocks": {},
+      "block_order": [],
+      "settings": {
+        "heading": "Shop the Reel"
+      }
+    },
+    "hero_3": {
+      "type": "hero",
+      "blocks": {},
+      "block_order": [],
+      "settings": {
+        "title": "Crafted with Passion, Designed with Imagination",
+        "description": "Handcrafted sarees that add elegance, grace, and a touch of traditional artistry to your wardrobe.",
+        "button_text": "Shop the Collection",
+        "button_link": ""
+      }
+    },
+    "hero_text": {
+      "type": "hero-text",
+      "settings": {
+        "title": "Navrang Drapes",
+        "description": "Shop party wear, casual wear, wedding & festive sarees online at Navrang Drapes. Explore stylish designer sarees at affordable prices with premium quality."
+      }
+    },
+    "best_seller_slider": {
+      "type": "best-seller-slider",
+      "settings": {
+        "heading": "Our Best Sellers",
+        "collection": "",
+        "limit": 10
+      }
+    },
+    "17701436259a0f51c8": {
+      "type": "apps",
+      "blocks": {
+        "reelfy_videos_reelfy_section_xBMDVk": {
+          "type": "shopify://apps/reelfy-videos/blocks/reelfy-section/4022ffb0-05c3-4ef3-a409-6df51f4b1b3f",
+          "settings": {
+            "gallery_id": 17584,
+            "title": "",
+            "subtitle": "",
+            "heading_size": "1",
+            "heading_align": "left",
+            "heading_color": "",
+            "desc_style": "subtitle",
+            "desc_color": "",
+            "custom_class": "",
+            "background_color": "",
+            "padding_top": 36,
+            "padding_bottom": 36,
+            "padding_left_right": 24
+          }
+        }
+      },
+      "block_order": [
+        "reelfy_videos_reelfy_section_xBMDVk"
+      ],
+      "settings": {}
+    },
+    "story_grid_1": {
+      "type": "image-grid",
+      "settings": {
+        "title": "Our Story in Frames",
+        "subtitle": "Handcrafted with Love"
+      }
+    },
+    "featured_collections": {
+      "type": "featured-collections",
+      "settings": {
+        "title": "Trending Categories"
+      }
+    },
+    "multi_collection_sliders_1": {
+      "type": "multi-collection-sliders",
+      "settings": {
+        "heading_prefix": "",
+        "collection_list": [
+          "handloom-tales-saree",
+          "party-stoppers-saree"
+        ],
+        "limit": 10
+      }
+    },
+    "hero_2": {
+      "type": "hero",
+      "blocks": {},
+      "block_order": [],
+      "settings": {
+        "title": "Crafted with Passion, Designed with Imagination",
+        "description": "Handcrafted sarees that add elegance, grace, and a touch of traditional artistry to your wardrobe.",
+        "button_text": "Shop the Collection",
+        "button_link": ""
+      }
+    },
+    "multi_collection_sliders_2": {
+      "type": "multi-collection-sliders",
+      "settings": {
+        "heading_prefix": "",
+        "collection_list": [
+          "casual-wear-saree",
+          "festive-glam"
+        ],
+        "limit": 10
+      }
+    },
+    "hero_1": {
+      "type": "hero",
+      "blocks": {},
+      "block_order": [],
+      "settings": {
+        "title": "Crafted with Passion, Designed with Imagination",
+        "description": "Handcrafted sarees that add elegance, grace, and a touch of traditional artistry to your wardrobe.",
+        "button_text": "Shop the Collection",
+        "button_link": ""
+      }
+    },
+    "story_grid_2": {
+      "type": "image-grid",
+      "settings": {
+        "title": "Our Story in Frames",
+        "subtitle": "Handcrafted with Love"
+      }
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "blocks": {
+        "testimonial_1": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Absolutely love my new saree! The quality is amazing and the colors are so vibrant.",
+            "author_name": "Sneha",
+            "author_location": "New Delhi"
+          }
+        },
+        "testimonial_2": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "The custom sarees were the highlight of our wedding. So beautiful and unique!",
+            "author_name": "Rahul",
+            "author_location": "Mumbai"
+          }
+        },
+        "testimonial_3": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Navrang sarees are my go-to choice for every occasion. Always a hit!",
+            "author_name": "Priya",
+            "author_location": "Bangalore"
+          }
+        },
+        "testimonial_4": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "The attention to detail in these handmade sarees is incredible. I feel so elegant wearing them.",
+            "author_name": "Anjali",
+            "author_location": "Pune"
+          }
+        },
+        "testimonial_5": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Great collection! The sustainable approach is what drew me in, and the products didn't disappoint.",
+            "author_name": "Vikram",
+            "author_location": "Jaipur"
+          }
+        },
+        "testimonial_6": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "I ordered a personalized set for my sister's baby shower. It was the most talked-about gift!",
+            "author_name": "Megha",
+            "author_location": "Hyderabad"
+          }
+        },
+        "testimonial_7": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Elegant and sturdy. You can tell real passion went into making these. Highly recommended!",
+            "author_name": "Karan",
+            "author_location": "Chandigarh"
+          }
+        },
+        "testimonial_8": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Finally found a brand that balances traditional craft with modern aesthetics perfectly.",
+            "author_name": "Sonal",
+            "author_location": "Kolkata"
+          }
+        },
+        "testimonial_9": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "The packaging was minimal and eco-friendly. The sarees look even better in person!",
+            "author_name": "Arjun",
+            "author_location": "Chennai"
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_1",
+        "testimonial_2",
+        "testimonial_3",
+        "testimonial_4",
+        "testimonial_5",
+        "testimonial_6",
+        "testimonial_7",
+        "testimonial_8",
+        "testimonial_9"
+      ],
+      "settings": {
+        "title": "Loved by Thousands",
+        "subtitle": "What our Navrang family says about us"
+      }
+    }
+  },
+  "order": [
+    "video_slider_1",
+    "hero_3",
+    "hero_text",
+    "best_seller_slider",
+    "17701436259a0f51c8",
+    "story_grid_1",
+    "featured_collections",
+    "multi_collection_sliders_1",
+    "hero_2",
+    "multi_collection_sliders_2",
+    "hero_1",
+    "story_grid_2",
+    "testimonials"
+  ]
+}

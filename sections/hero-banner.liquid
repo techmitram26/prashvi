@@ -1,0 +1,99 @@
+<section class="hero-section">
+  <div class="hero-background">
+    {% if section.settings.video_url != blank %}
+      <video loop muted playsinline autoplay poster="{{ section.settings.image | image_url: width: 1920 }}">
+        <source src="{{ section.settings.video_url }}" type="video/mp4">
+      </video>
+    {% elsif section.settings.image != blank %}
+      <img src="{{ section.settings.image | image_url: width: 1920 }}" alt="{{ section.settings.title | escape }}">
+    {% else %}
+      <img src="{{ 'hero.jpg' | asset_url }}" alt="PRASHVI Campaign">
+    {% endif %}
+  </div>
+  <div class="hero-overlay" style="opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }};"></div>
+  <div class="hero-content">
+    <div class="hero-text-block">
+      <span class="hero-subtitle">{{ section.settings.subtitle | default: 'CONTEMPORARY INDIAN LUXURY' }}</span>
+      <h1 class="hero-title">{{ section.settings.title | default: 'TIMELESS. ELEGANT. YOU.' }}</h1>
+      <p class="hero-tagline">{{ section.settings.tagline | default: 'BESPOKE OCCASION & BRIDAL COUTURE' }}</p>
+      {% if section.settings.btn_label != blank %}
+        <a href="{{ section.settings.btn_link | default: '/collections/all' }}" class="btn-primary">
+          {{ section.settings.btn_label | uppercase }}
+        </a>
+      {% endif %}
+    </div>
+    <div class="hero-controls">
+      <div class="hero-pagination">
+        <span>01</span>
+        <span class="divider"></span>
+        <span style="opacity: 0.5;">03</span>
+      </div>
+      <div class="scroll-indicator">
+        <div class="scroll-line"></div>
+        <span>SCROLL TO DISCOVER</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero Banner",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Desktop Hero Image"
+    },
+    {
+      "type": "url",
+      "id": "video_url",
+      "label": "Desktop Video MP4 URL"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 90,
+      "step": 5,
+      "unit": "%",
+      "label": "Overlay Opacity",
+      "default": 40
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "CONTEMPORARY INDIAN LUXURY"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Hero Title",
+      "default": "TIMELESS. ELEGANT. YOU."
+    },
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": "Tagline",
+      "default": "BESPOKE OCCASION & BRIDAL COUTURE"
+    },
+    {
+      "type": "text",
+      "id": "btn_label",
+      "label": "Button Label",
+      "default": "SHOP NEW ARRIVALS"
+    },
+    {
+      "type": "url",
+      "id": "btn_link",
+      "label": "Button Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Banner"
+    }
+  ]
+}
+{% endschema %}

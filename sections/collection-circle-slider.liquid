@@ -1,0 +1,120 @@
+<style>
+  .collection-circle-slider {
+    -ms-overflow-style: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.4) transparent;
+  }
+
+  .collection-circle-slider::-webkit-scrollbar {
+    height: 3px;
+  }
+
+  .collection-circle-slider::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.4);
+    border-radius: 20px;
+  }
+
+  .collection-circle-slider::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(255, 255, 255, 0.6);
+  }
+
+  .hover-scale {
+    transition: transform 0.3s ease-in-out;
+  }
+</style>
+
+{% assign collections_to_show = section.settings.collection_list %}
+{% if collections_to_show == blank %}
+  {% assign collections_to_show = collections %}
+{% endif %}
+
+{%- comment -%}
+  Sort collections alphabetically (Z → A)
+{%- endcomment -%}
+{% assign collections_to_show = collections_to_show | sort: 'title' | reverse %}
+
+{% assign collection_count = collections_to_show.size %}
+{% assign enable_slider = false %}
+{% if collection_count > 4 %}
+  {% assign enable_slider = true %}
+{% endif %}
+
+<section class="section-{{ section.id }} hidden block bg-brand-secondary py-1.5 sm:py-2 border-b border-brand-secondary sticky top-16 sm:top-20 z-40">
+  <div
+    class="flex items-center px-3 sm:px-4 overflow-hidden
+           {% if enable_slider %}justify-start{% else %}justify-center{% endif %}"
+  >
+
+    <div
+      class="flex gap-2 sm:gap-4 md:gap-6 py-1.5
+             {% if enable_slider %}
+               collection-circle-slider overflow-x-auto scroll-smooth justify-start
+             {% else %}
+               overflow-x-hidden justify-center
+             {% endif %}
+      "
+    >
+
+      {% for collection in collections_to_show %}
+        <a
+          href="{{ collection.url }}"
+          class="group flex-shrink-0 flex flex-col items-center w-20 sm:w-24 md:w-28"
+        >
+
+          <!-- Circle -->
+          <div class="relative
+                      w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28
+                      rounded-full overflow-hidden
+                      border-2 sm:border-4 border-brand-primary
+                      group-hover:border-brand-primary/80
+                      transition-all duration-300
+                      group-hover:scale-105
+                      hover-scale">
+
+            {% if collection.image != blank %}
+              {{ collection.image | image_url: width: 400 | image_tag:
+                class: 'w-full h-full object-cover grayscale-[0.2] group-hover:grayscale-0 transition-all duration-500'
+              }}
+            {% else %}
+              <div class="w-full h-full bg-brand-secondary/20 flex items-center justify-center text-brand-primary/50 font-serif italic text-xs">
+                {{ collection.title | slice: 0, 1 }}
+              </div>
+            {% endif %}
+
+            <!-- Overlay -->
+            <div class="absolute inset-0
+                        bg-black/25 group-hover:bg-black/40
+                        transition-colors duration-300
+                        flex items-center justify-center px-1 text-center">
+
+              <span class="text-[8px] sm:text-[9px] md:text-[10px]
+                           font-semibold uppercase tracking-widest
+                           text-white leading-tight">
+                {{ collection.title }}
+              </span>
+            </div>
+          </div>
+        </a>
+      {% endfor %}
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection Circles",
+  "settings": [
+    {
+      "type": "collection_list",
+      "id": "collection_list",
+      "label": "Collections"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection Circles"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,62 @@
+<section class="newsletter-section">
+  <div class="newsletter-bg">
+    {% if section.settings.bg_image != blank %}
+      <img src="{{ section.settings.bg_image | image_url: width: 1920 }}" alt="Newsletter background" loading="lazy">
+    {% else %}
+      <img src="{{ 'newsletter-bg.jpg' | asset_url }}" alt="Newsletter backdrop" loading="lazy">
+    {% endif %}
+  </div>
+  <div class="newsletter-content">
+    <span class="section-tag" style="color: var(--color-gold);">{{ section.settings.tag | default: 'EXCLUSIVE ACCESS' }}</span>
+    <h2 class="newsletter-title">{{ section.settings.title | default: 'BE PART OF THE PRASHVI WORLD' }}</h2>
+    <p class="newsletter-desc">{{ section.settings.description | default: 'Be the first to discover new collections, private edits and exclusive offers.' }}</p>
+
+    {% form 'customer', class: 'newsletter-form' %}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <input type="email" name="contact[email]" class="newsletter-input" placeholder="ENTER YOUR EMAIL ADDRESS" required>
+      <button type="submit" class="newsletter-btn">{{ section.settings.btn_text | default: 'SUBSCRIBE' }}</button>
+    {% endform %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "settings": [
+    {
+      "type": "text",
+      "id": "tag",
+      "label": "Tagline",
+      "default": "EXCLUSIVE ACCESS"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "BE PART OF THE PRASHVI WORLD"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Be the first to discover new collections, private edits and exclusive offers."
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background Image"
+    },
+    {
+      "type": "text",
+      "id": "btn_text",
+      "label": "Button Text",
+      "default": "SUBSCRIBE"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter"
+    }
+  ]
+}
+{% endschema %}

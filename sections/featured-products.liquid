@@ -1,0 +1,134 @@
+<style>
+  .slider-card-wrapper {
+    flex: 0 0 70%;
+    min-width: 70%;
+    max-width: 70%;
+  }
+  @media (min-width: 640px) {
+    .slider-card-wrapper {
+      flex: 0 0 31%;
+      min-width: 31%;
+      max-width: 31%;
+    }
+  }
+  @media (min-width: 1024px) {
+    .slider-card-wrapper {
+      flex: 0 0 18.5%;
+      min-width: 18.5%;
+      max-width: 18.5%;
+    }
+  }
+</style>
+
+<section class="multi-collection-sliders featured-products">
+  <div class="px-6">
+    <div class="collection-slider-wrapper ">
+
+      <!-- Header -->
+      <div class="flex items-center justify-center gap-3 py-8 ">
+        <h2 class="heading-section text-brand-primary leading-tight">
+          {{ section.settings.title }}
+        </h2>
+      </div>
+
+      <!-- Products Slider -->
+      {% assign collection_handle = section.settings.collection %}
+      {% if collection_handle == blank %}
+        {% assign collection = collections['all'] %}
+      {% else %}
+        {% assign collection = collections[collection_handle] %}
+      {% endif %}
+
+      <div class="flex overflow-x-auto scroll-smooth snap-x snap-mandatory no-scrollbar ">
+        {% if collection != blank %}
+          {% assign product_count = 0 %}
+          {% paginate collection.products by 1000 %}
+            {% for product in collection.products %}
+              {% assign show_product = true %}
+              {% if section.settings.only_best_sellers %}
+                {% assign meta_val = product.metafields.custom.best_seller.value %}
+                {% if meta_val == nil %}
+                  {% assign meta_val = product.metafields.custom.best_seller %}
+                {% endif %}
+
+                {% assign is_best = false %}
+                {% if meta_val == true or meta_val == 'true' or meta_val == 1 or meta_val == '1' %}
+                  {% assign is_best = true %}
+                {% endif %}
+
+                {% if is_best == false %}
+                  {% assign show_product = false %}
+                {% endif %}
+              {% endif %}
+
+              {% if show_product %}
+                {% if product_count < section.settings.limit %}
+                  <div class="slider-card-wrapper flex-none snap-start h-full p-1 overflow-hidden">
+                    {% render 'product-card'
+                      , product: product %}
+                  </div>
+                  {% assign product_count = product_count | plus: 1 %}
+                {% else %}
+                  {% break %}
+                {% endif %}
+              {% endif %}
+            {% endfor %}
+          {% endpaginate %}
+        {% else %}
+          {% for i in (1..section.settings.limit) %}
+            <div class="slider-card-wrapper flex-none snap-start h-full p-1 overflow-hidden">
+              <div class="bg-brand-offwhite rounded-2xl sm:rounded-3xl p-4 border border-brand-rose-50 aspect-[3/4] animate-pulse h-full w-full"></div>
+            </div>
+          {% endfor %}
+        {% endif %}
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+</style>
+
+{% schema %}
+  {
+    "name": "Featured Products",
+    "settings": [
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Heading",
+        "default": "Best Sellers"
+      }, {
+        "type": "collection",
+        "id": "collection",
+        "label": "Collection"
+      }, {
+        "type": "checkbox",
+        "id": "only_best_sellers",
+        "label": "Only Best Sellers (Uses Metafield)",
+        "default": true
+      }, {
+        "type": "range",
+        "id": "limit",
+        "min": 1,
+        "max": 20,
+        "step": 1,
+        "label": "Product Limit",
+        "default": 10
+      }
+    ],
+    "presets": [
+      {
+        "name": "Featured Products"
+      }
+    ]
+  }
+{% endschema %}

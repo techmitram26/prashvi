@@ -1,0 +1,189 @@
+<section class="hero-{{ section.id }} relative bg-white h-[40vh] lg:h-[95vh] w-full items-stretch overflow-hidden px-4 py-3 md:py-0 " x-data="{ 
+  activeSlide: 0,
+  slidesCount: {{ section.blocks.size | default: 1 }},
+  touchStartX: 0,
+  touchEndX: 0,
+  next() {
+    this.activeSlide = (this.activeSlide + 1) % this.slidesCount;
+  },
+  prev() {
+    this.activeSlide = (this.activeSlide - 1 + this.slidesCount) % this.slidesCount;
+  },
+  handleTouchStart(e) {
+    this.touchStartX = e.changedTouches[0].screenX;
+  },
+  handleTouchEnd(e) {
+    this.touchEndX = e.changedTouches[0].screenX;
+    this.handleSwipe();
+  },
+  handleSwipe() {
+    if (this.touchEndX < this.touchStartX - 50) this.next();
+    if (this.touchEndX > this.touchStartX + 50) this.prev();
+  }
+}">
+  <!-- Image/Poster Carousel (Full Width) -->
+  <div
+    class="w-full relative overflow-hidden h-full bg-white"
+    @touchstart="handleTouchStart($event)"
+    @touchend="handleTouchEnd($event)">
+    {% if section.blocks.size > 0 %}
+      {% for block in section.blocks %}
+        <div
+          class="absolute inset-0 transition-all duration-1000 ease-in-out"
+          x-show="activeSlide === {{ forloop.index0 }}"
+          x-transition:enter="transition ease-out duration-1000"
+          x-transition:enter-start="opacity-0 scale-110"
+          x-transition:enter-end="opacity-100 scale-100"
+          x-transition:leave="transition ease-in duration-1000"
+          x-transition:leave-start="opacity-100 scale-100"
+          x-transition:leave-end="opacity-0 scale-105"
+          {{ block.shopify_attributes }}>
+          {% if block.settings.image != blank %}
+            <div class="hidden md:block w-full h-full">
+              {{ block.settings.image | image_url: width: 2000 | image_tag: class: 'w-full h-full object-contain object-center' }}
+            </div>
+            <div class="md:hidden w-full h-full">
+              {% if block.settings.mobile_image != blank %}
+                {{ block.settings.mobile_image | image_url: width: 800 | image_tag: class: 'w-full h-full object-contain object-center' }}
+              {% else %}
+                {{ block.settings.image | image_url: width: 800 | image_tag: class: 'w-full h-full object-contain object-center' }}
+              {% endif %}
+            </div>
+          {% else %}
+            <div class="w-full h-full bg-gradient-to-br from-brand-secondary to-brand-secondary/20 flex items-center justify-center">
+              <span class="text-brand-primary/50 font-serif italic">Poster {{ forloop.index }}</span>
+            </div>
+          {% endif %}
+          <!-- Subtle Overlay -->
+          <div class="absolute inset-0 "></div>
+        </div>
+      {% endfor %}
+      <!-- Navigation Arrows -->
+      {% if section.blocks.size > 1 %}
+        <div class="absolute inset-y-0 left-4 z-20  hidden  md:flex items-center justify-center">
+          <button @click="prev()" class="p-2 rounded-full bg-brand-primary hover:bg-brand-primary/80 backdrop-blur-md transition-all group shadow-sm">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="2.5"
+              stroke="currentColor"
+              class="w-6 h-6 text-white group-hover:scale-110 transition-transform">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M15.75 19.5L8.25 12l7.5-7.5" />
+            </svg>
+          </button>
+        </div>
+        <div class="absolute inset-y-0 right-4 z-20  hidden  md:flex items-center justify-center">
+          <button @click="next()" class="p-2 rounded-full bg-brand-primary hover:bg-brand-primary/80 backdrop-blur-md transition-all group shadow-sm">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="2.5"
+              stroke="currentColor"
+              class="w-6 h-6 text-white group-hover:scale-110 transition-transform">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Navigation Dots -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 z-30 flex gap-2">
+          <template x-for="i in slidesCount" :key="i">
+            <button
+              @click="activeSlide = i - 1"
+              class="h-1.5 rounded-full transition-all duration-300"
+              :class="activeSlide === i - 1 ? 'w-8 bg-white' : 'w-2 bg-white/40 hover:bg-white/60'"
+              :aria-label="'Go to slide ' + i"></button>
+          </template>
+        </div>
+      {% endif %}
+    {% else %}
+      <div class="w-full h-full bg-gradient-to-br from-brand-secondary to-brand-secondary/20 flex items-center justify-center">
+        {% if section.settings.image != blank %}
+          <div class="hidden md:block w-full h-full">
+            {{ section.settings.image | image_url: width: 2000 | image_tag: class: 'w-full h-full object-cover object-center' }}
+          </div>
+          <div class="md:hidden w-full h-full">
+            {% if section.settings.mobile_image != blank %}
+              {{ section.settings.mobile_image | image_url: width: 800 | image_tag: class: 'w-full h-full object-cover object-center' }}
+            {% else %}
+              {{ section.settings.image | image_url: width: 800 | image_tag: class: 'w-full h-full object-cover object-center' }}
+            {% endif %}
+          </div>
+        {% else %}
+          <span class="text-brand-primary/50 font-serif italic text-xl">Upload Your First Poster</span>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+
+</section>
+
+{% schema %}
+  {
+    "name": "Hero Carousel",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "image",
+        "label": "Fallback Desktop Image"
+      },
+      {
+        "type": "image_picker",
+        "id": "mobile_image",
+        "label": "Fallback Mobile Image"
+      },
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Heading",
+        "default": "Crafted with Passion, Designed with Imagination"
+      },
+      {
+        "type": "textarea",
+        "id": "description",
+        "label": "Description",
+        "default": "Handcrafted sarees that add elegance, grace, and a touch of traditional artistry to your wardrobe."
+      }, {
+        "type": "text",
+        "id": "button_text",
+        "label": "Button Label",
+        "default": "Shop the Collection"
+      }, {
+        "type": "url",
+        "id": "button_link",
+        "label": "Button Link"
+
+      }
+    ],
+    "blocks": [
+      {
+        "type": "image",
+        "name": "Poster/Image",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Desktop Poster Image"
+          }, {
+            "type": "image_picker",
+            "id": "mobile_image",
+            "label": "Mobile Poster Image"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Hero Carousel"
+      }
+    ]
+  }
+{% endschema %}

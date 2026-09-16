@@ -1,0 +1,50 @@
+<article class="py-12 md:py-20 animate-fade-in">
+  <div class="container mx-auto px-4 max-w-4xl">
+    <header class="text-center mb-16 md:mb-24">
+      <div class="flex items-center justify-center space-x-4 label-base text-brand-primary mb-6">
+        <span>{{ article.published_at | date: "%B %d, %Y" }}</span>
+        <span class="w-1 h-1 bg-brand-secondary rounded-full"></span>
+        <span>By {{ article.author }}</span>
+      </div>
+      <h1 class="heading-hero mb-12 text-center">
+        {{ article.title }}
+      </h1>
+      
+      {% if article.image %}
+        <div class="rounded-[3rem] overflow-hidden border border-brand-secondary shadow-xl">
+          {{ article.image | image_url: width: 1600 | image_tag: class: 'w-full h-auto' }}
+        </div>
+      {% endif %}
+    </header>
+
+    <div class="prose prose-lg prose-rosy mx-auto mb-20 text-brand-text leading-relaxed">
+      {{ article.content }}
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 border-t border-brand-secondary pt-12">
+      {% if blog.next_article %}
+        <div class="space-y-4">
+          <p class="label-base text-brand-text-light">Next Story</p>
+          <h3 class="heading-card text-brand-text hover:text-brand-rose-400">
+            <a href="{{ blog.next_article.url }}">{{ blog.next_article.title }}</a>
+          </h3>
+        </div>
+      {% endif %}
+      {% if blog.previous_article %}
+        <div class="space-y-4 md:text-right">
+          <p class="text-[10px] font-bold uppercase tracking-widest text-brand-text-light">Previous Story</p>
+          <h3 class="font-serif text-xl font-bold text-brand-text hover:text-brand-primary">
+            <a href="{{ blog.previous_article.url }}">{{ blog.previous_article.title }}</a>
+          </h3>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</article>
+
+{% schema %}
+{
+  "name": "Article Content",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,64 @@
+<section class="service-strip">
+  <div class="service-container">
+    {% for block in section.blocks %}
+      <div class="service-item" {{ block.shopify_attributes }}>
+        <div class="service-icon">
+          {% render 'icon', icon: block.settings.icon_name %}
+        </div>
+        <h4 class="service-title">{{ block.settings.title }}</h4>
+        <span class="service-subtitle">{{ block.settings.subtitle }}</span>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Service Promises Strip",
+  "blocks": [
+    {
+      "type": "service_item",
+      "name": "Service Promise Item",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon_name",
+          "label": "Icon",
+          "options": [
+            { "value": "search", "label": "Search" },
+            { "value": "account", "label": "Account" },
+            { "value": "wishlist", "label": "Wishlist" },
+            { "value": "cart", "label": "Cart" },
+            { "value": "play", "label": "Play" }
+          ],
+          "default": "wishlist"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "COMPLIMENTARY SHIPPING"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle",
+          "default": "Across India"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Service Promises Strip",
+      "blocks": [
+        { "type": "service_item", "settings": { "title": "COMPLIMENTARY SHIPPING", "subtitle": "Across India", "icon_name": "cart" } },
+        { "type": "service_item", "settings": { "title": "EASY RETURNS", "subtitle": "14 Days Return", "icon_name": "account" } },
+        { "type": "service_item", "settings": { "title": "QUALITY ASSURED", "subtitle": "Finest Fabrics", "icon_name": "wishlist" } },
+        { "type": "service_item", "settings": { "title": "MADE WITH LOVE", "subtitle": "Handcrafted", "icon_name": "wishlist" } },
+        { "type": "service_item", "settings": { "title": "SECURE PAYMENTS", "subtitle": "100% Secure", "icon_name": "search" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
