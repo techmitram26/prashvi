@@ -49,16 +49,16 @@
         "video_item_7ccEyd": {
           "type": "video_item",
           "settings": {
-            "video": "shopify://files/videos/SaveClip.App_AQNlIbR_Bx6FnbI-NW584Q6QNRwDE-H1NlnqaY-iQHFUzX4vP0hW0mGpJW-x2UupEBeuheM8QeG_MaKElCCpS-0H-zMCN_nQDNcg0KU.mp4",
-            "product": "",
+            "video": "shopify://files/videos/devi_video.mp4",
+            "product": "devi",
             "custom_title": ""
           }
         },
         "video_item_BiwmiV": {
           "type": "video_item",
           "settings": {
-            "video": "shopify://files/videos/SaveClip.App_AQPbBSMsTBKVl0k9TQa-0moLK5BbHhsp8yW8A5vpSLBO9pHKJNDehLcd973eJO0jL-Vdy1gh7eAxjVIzFurkCt6ldmTervXzseeRcII.mp4",
-            "product": "",
+            "video": "shopify://files/videos/taal_signature_video.mp4",
+            "product": "taal",
             "custom_title": ""
           }
         },
@@ -66,31 +66,31 @@
           "type": "video_item",
           "settings": {
             "video": "shopify://files/videos/SaveClip.App_AQMTtaOcL0LlpXPa0_9iI6zymLo3DLBFeErx0PIY5xl9GnDlFwE1F1vtjftOp_pWZPTtU3m3C760GLB-ePCEpcU49-sfn7xm4rnKKE4.mp4",
-            "product": "",
+            "product": "dumavati",
             "custom_title": ""
           }
         },
         "video_item_d4gPR7": {
           "type": "video_item",
           "settings": {
-            "video": "shopify://files/videos/SaveClip.App_AQMYytc3_CT5yPe091RlTTBBdR9TG9RtY42pYT3QYgWylo7rMp5EENT4W4Xt298fQIfTbEvT3SlVy-Bk8zd-UY2HikHoJO_laKj2Om8.mp4",
-            "product": "",
+            "video": "shopify://files/videos/navrangi-flare_video.mp4",
+            "product": "navrangi-flare",
             "custom_title": ""
           }
         },
         "video_item_hKQXza": {
           "type": "video_item",
           "settings": {
-            "video": "shopify://files/videos/SaveClip.App_AQOp-g5lnVwscLyUSVMnAiNgjEyM0RjpGa4Ct-8x-iwwimGG-WM4v78ImPupk8zpBL189euphgRyKTFdVPigU22wogsyE-Ud2xeZRzw.mp4",
-            "product": "",
+            "video": "shopify://files/videos/rangoli_video.mp4",
+            "product": "rangoli",
             "custom_title": ""
           }
         },
         "video_item_L4Xkhp": {
           "type": "video_item",
           "settings": {
-            "video": "shopify://files/videos/SaveClip.App_AQNY7rR2lQhdS6GEU41zDRYC5t_4TvN7Jj-uvfaFCntFfNrWfY6FjJJMoxGMDoF9xo11FJ8eptG3IgdUcPDO5frMteEVH9Ofdlt3DPg.mp4",
-            "product": "",
+            "video": "shopify://files/videos/raagini_video.mp4",
+            "product": "raagini",
             "custom_title": ""
           }
         }
@@ -223,8 +223,9 @@
         "subtitle": "Made With Meaning",
         "image_1": "shopify://shop_images/SaveClip.App_772853769_18012503012927616_4812347676275233341_n.jpg",
         "link_1": "",
-        "image_2": "shopify://shop_images/SaveClip.App_573030368_17978619623927616_3807212457850552733_n.jpg",
-        "link_2": ""
+        "image_2": "shopify://shop_images/SaveClip.App_541940791_17971635275927616_1176397972916450290_n.jpg",
+        "link_2": "",
+        "link_3": ""
       }
     },
     "testimonials": {

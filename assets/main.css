@@ -188,18 +188,23 @@
 }
 
 .shopify-policy__container {
-    padding-bottom: 2rem;
+    max-width: 1200px !important;
+    width: 92% !important;
+    margin: 0 auto !important;
+    padding-bottom: 3rem;
 }
 
 .shopify-policy__title {
-    font-size: 24px;
+    font-size: 28px;
     font-weight: 600;
     color: var(--brand-text);
-    padding: 2rem;
+    padding: 2rem 1rem 1rem;
+    text-align: center;
 }
 
 .shopify-policy__body {
-    text-align: justify;
+    text-align: left;
+    width: 100%;
 }
 
 #judgeme_product_reviews {

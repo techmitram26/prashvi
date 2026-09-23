@@ -26,7 +26,20 @@ TARGET_FOLDERS = [
     {"name": "Yamuna", "url": "https://drive.google.com/drive/folders/1y3KTkNokI0XYx9WpjRG7SHrDP2XLLTeE"},
     {"name": "Zankar 1", "url": "https://drive.google.com/drive/folders/1Pr1ftGfMt5KB_X9lYsmuC7uIK8EpheQT"},
     {"name": "Zankar 2", "url": "https://drive.google.com/drive/folders/1BVnVN99d-OLsKKMip7hu1K2JgkgTnck-"},
-    {"name": "Zankar-Black and white", "url": "https://drive.google.com/drive/folders/16_Ya_47WJMINKbYwDpvuQaNlC-_FXSwJ"}
+    {"name": "Zankar-Black and white", "url": "https://drive.google.com/drive/folders/16_Ya_47WJMINKbYwDpvuQaNlC-_FXSwJ"},
+    {"name": "Gulnaar Gajji Silk Blouse", "url": "https://drive.google.com/drive/folders/1CFKG3Z17PrM8SVz8mORKGRh5NPG9R7Wx"},
+    {"name": "Banarasi Royale", "url": "https://drive.google.com/drive/folders/1n69Dulcx21iCUXxjkE3UgL1e9AcX7B_I"},
+    {"name": "Banarasi Slub Elegance", "url": "https://drive.google.com/drive/folders/1IvbO5R9VsXYoci7J3MqDqSTZdWr3CWJY"},
+    {"name": "Banarasi Muse – Corset Blouse", "url": "https://drive.google.com/drive/folders/15IB1FX-wRCIMjA216HjqstK2xkC7MjY7"},
+    {"name": "Chinon Grace – Designer Blouse", "url": "https://drive.google.com/drive/folders/1U3tKrkTcgoa5g3avqIfrvRLS3vOaBYkK"},
+    {"name": "Mata No Rang – Jaipur Cotton Lehenga Set", "url": "https://drive.google.com/drive/folders/1S3_7IMMclG53MdKjRV9GiFp373vh-MP5"},
+    {"name": "Regal Muse – Designer Blouse", "url": "https://drive.google.com/drive/folders/1wIWYxslf253wfQFc1I8Qw1ITkIgQtX5y"},
+    {"name": "Rang Tali – Jaipur Cotton Lehenga Set", "url": "https://drive.google.com/drive/folders/1vhXbWPSS4KMj8Fqlv2MtJ6mBJaGYUKeI"},
+    {"name": "Rangrez Gamthi – Slub Silk Lehenga Set", "url": "https://drive.google.com/drive/folders/1HAe9EuJVkf9m8bpQHgdLlhbTL0mDKUSk"},
+    {"name": "Rasam – Crush Chinon Silk Lehenga Set", "url": "https://drive.google.com/drive/folders/1IfsrqO-u5i7_YjYkbe81bd03hoOJ6mR5"},
+    {"name": "Shakti Tissue Silk Lehenga Set", "url": "https://drive.google.com/drive/folders/1P80z7PvVMQWevB6iIrPjnGZmerCerxu5"},
+    {"name": "Rang Raas Slub Silk Lehenga Set", "url": "https://drive.google.com/drive/folders/196n1UB81RwIWjW9x2JQA_EBG-ZeKxgqg"},
+    {"name": "Gulabo Pure Braso Cotton Lehenga Set", "url": "https://drive.google.com/drive/folders/1fusK8-0WOMwyNPgVYPfnNWtBp8VMmFHg"}
 ]
 
 # Strict Limits for Shopify Compliance:

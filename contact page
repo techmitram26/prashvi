@@ -1,0 +1,100 @@
+<table style="width: 100%; border-collapse: separate; border-spacing: 24px; font-family: inherit;">
+  <tbody>
+    <tr>
+      <!-- LEFT COLUMN: Contact Details -->
+      <td style="width: 48%; vertical-align: top; padding: 0;">
+        <table style="width: 100%; border-collapse: separate; border-spacing: 0 14px;">
+          <tbody>
+            
+            <!-- Trade Name -->
+            <tr>
+              <td style="padding: 16px 20px; background-color: #faf8f5; border: 1px solid #ede7df; border-radius: 12px;">
+                <table style="width: 100%; border-collapse: collapse;">
+                  <tbody><tr>
+                    <td style="width: 48px; vertical-align: middle;">
+                      <div style="width: 40px; height: 40px; border-radius: 8px; background-color: #9d542a; color: #ffffff; text-align: center; line-height: 40px; font-size: 20px;">
+                        🏛️
+                      </div>
+                    </td>
+                    <td style="padding-left: 14px; vertical-align: middle;">
+                      <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #78716c; margin-bottom: 2px;">Trade Name</div>
+                      <div style="font-size: 16px; font-weight: 700; color: #1c1917;">Prashvi The Label</div>
+                    </td>
+                  </tr>
+                </tbody></table>
+              </td>
+            </tr>
+
+            <!-- Email Address -->
+            <tr>
+              <td style="padding: 16px 20px; background-color: #faf8f5; border: 1px solid #ede7df; border-radius: 12px;">
+                <table style="width: 100%; border-collapse: collapse;">
+                  <tbody><tr>
+                    <td style="width: 48px; vertical-align: middle;">
+                      <div style="width: 40px; height: 40px; border-radius: 8px; background-color: #9d542a; color: #ffffff; text-align: center; line-height: 40px; font-size: 20px;">
+                        ✉️
+                      </div>
+                    </td>
+                    <td style="padding-left: 14px; vertical-align: middle;">
+                      <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #78716c; margin-bottom: 2px;">Email Address</div>
+                      <a href="mailto:prashvithakar@gmail.com" style="font-size: 15px; font-weight: 600; color: #9d542a; text-decoration: underline;">prashvithakar@gmail.com</a>
+                    </td>
+                  </tr>
+                </tbody></table>
+              </td>
+            </tr>
+
+            <!-- Phone / WhatsApp -->
+            <tr>
+              <td style="padding: 16px 20px; background-color: #faf8f5; border: 1px solid #ede7df; border-radius: 12px;">
+                <table style="width: 100%; border-collapse: collapse;">
+                  <tbody><tr>
+                    <td style="width: 48px; vertical-align: middle;">
+                      <div style="width: 40px; height: 40px; border-radius: 8px; background-color: #25D366; color: #ffffff; text-align: center; line-height: 40px; font-size: 20px;">
+                        💬
+                      </div>
+                    </td>
+                    <td style="padding-left: 14px; vertical-align: middle;">
+                      <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #78716c; margin-bottom: 2px;">Phone / WhatsApp</div>
+                      <a href="https://wa.me/919427305355" rel="noopener noreferrer" style="font-size: 15px; font-weight: 700; color: #1c1917; text-decoration: none;" data-sanitized-target="_blank">+91 94273 05355</a>
+                    </td>
+                  </tr>
+                </tbody></table>
+              </td>
+            </tr>
+
+            <!-- Physical Address -->
+            <tr>
+              <td style="padding: 16px 20px; background-color: #faf8f5; border: 1px solid #ede7df; border-radius: 12px;">
+                <table style="width: 100%; border-collapse: collapse;">
+                  <tbody><tr>
+                    <td style="width: 48px; vertical-align: top;">
+                      <div style="width: 40px; height: 40px; border-radius: 8px; background-color: #44403c; color: #ffffff; text-align: center; line-height: 40px; font-size: 20px;">
+                        📍
+                      </div>
+                    </td>
+                    <td style="padding-left: 14px; vertical-align: top;">
+                      <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #78716c; margin-bottom: 2px;">Physical Address</div>
+                      <div style="font-size: 14px; font-weight: 500; color: #1c1917; line-height: 1.5;">
+                        Prashvi-The Label, A-75, Kanha Angan, Opposite Himalaya Party Plot, Near Waghodia Chokdi, Vadodara, Gujarat - 390019, India
+                      </div>
+                    </td>
+                  </tr>
+                </tbody></table>
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+      </td>
+
+      <!-- RIGHT COLUMN: Google Map -->
+      <td style="width: 52%; vertical-align: top; padding: 0;">
+        <div style="width: 100%; height: 100%; min-height: 380px; border-radius: 14px; overflow: hidden; border: 1px solid #ede7df;">
+          <iframe title="Prashvi The Label Location" src="https://maps.google.com/maps?q=Himalaya%20Party%20Plot,%20Waghodia%20Road,%20Vadodara,%20Gujarat%20390019&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed" width="100%" height="380" style="border: 0; width: 100%; min-height: 380px; display: block;" loading="lazy">
+          </iframe>
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>

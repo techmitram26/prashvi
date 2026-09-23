@@ -961,31 +961,38 @@
 
     
 
-  <!-- Judge.me Review Widget -->
-  {% comment %} <div class=" border-t border-gray-100 px-4 ">
+  <!-- Judge.me Review Widget (Placed directly BEFORE Related Products) -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 border-t border-brand-secondary/30">
     <!-- Start of Judge.me code -->
     {% assign has_legacy = false %}
     {% if product.metafields.judgeme.widget.size > 20 %}
-    {% assign has_legacy = true %}
+      {% assign has_legacy = true %}
     {% endif %}
-    <div style='clear:both'></div>
-    <div id='judgeme_product_reviews' class='jdgm-widget jdgm-review-widget'
-      data-product-title='{{ product.title | escape }}' data-id='{{ product.id }}' data-product-id='{{ product.id }}'
-      data-widget='review' data-auto-install='false'
-      data-shop-reviews-count='{{ shop.metafields.judgeme.shop_reviews_count | default: 0 | escape }}'
-      data-entry-point='review_widget.js' data-entry-key='review-widget/main.js'>
+    <div style="clear:both"></div>
+    <div
+      id="judgeme_product_reviews"
+      class="jdgm-widget jdgm-review-widget"
+      data-product-title="{{ product.title | escape }}"
+      data-id="{{ product.id }}"
+      data-product-id="{{ product.id }}"
+      data-widget="review"
+      data-auto-install="false"
+      data-shop-reviews-count="{{ shop.metafields.judgeme.shop_reviews_count | default: 0 | escape }}"
+      data-entry-point="review_widget.js"
+      data-entry-key="review-widget/main.js"
+    >
       {% if has_legacy %}
-      <div class='jdgm-legacy-widget-content' style='display: none;'>{{ product.metafields.judgeme.widget }}</div>
+        <div class="jdgm-legacy-widget-content" style="display: none;">{{ product.metafields.judgeme.widget }}</div>
       {% endif %}
     </div>
     {% if product.metafields.judgeme.review_widget_data %}
-    <script>jdgm.data ||= {}; jdgm.data.reviewWidget ||= {}; jdgm.data.reviewWidget[{{ product.id }}] = { { product.metafields.judgeme.review_widget_data } }</script>
+      <script>
+        jdgm.data ||= {}; jdgm.data.reviewWidget ||= {}; jdgm.data.reviewWidget[{{ product.id }}] = {{ product.metafields.judgeme.review_widget_data }};
+      </script>
     {% endif %}
     <!-- End of Judge.me code -->
-  </div> {% endcomment %}
+  </div>
 
-
-  
   <div id="product-reviews-anchor"></div>
 
   <!-- Related Products Section -->
