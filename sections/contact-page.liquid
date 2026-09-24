@@ -127,13 +127,10 @@
 
       <!-- RIGHT COLUMN: CONTACT FORM -->
       <div style="width: 100%;">
-        <!-- Upform Embed Container -->
-        <div class="upform-container" data-id="42f704"></div>
-
         <!-- Shopify Forms App Embed -->
         <div class="shopify-forms-embed" data-form-id="{{ section.settings.form_id | default: '1166894' }}"></div>
 
-        <!-- Native Theme Form Fallback (shows if neither app form loads) -->
+        <!-- Native Theme Form Fallback (shows if Shopify Forms app is not enabled or fails to load) -->
         <div id="prashvi-native-form" style="display: none;">
           <div style="background: #ffffff; padding: 24px; border-radius: 12px; border: 1px solid #ede7df; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
             <div style="text-align: center; margin-bottom: 20px;">
@@ -147,17 +144,19 @@
         <script>
           document.addEventListener('DOMContentLoaded', function() {
             setTimeout(function() {
-              var upform = document.querySelector('.upform-container');
               var shopifyForm = document.querySelector('.shopify-forms-embed');
               var nativeForm = document.getElementById('prashvi-native-form');
               
-              var hasUpformContent = upform && (upform.children.length > 0 || upform.innerHTML.trim() !== '');
-              var hasShopifyFormContent = shopifyForm && (shopifyForm.children.length > 0 || shopifyForm.shadowRoot || shopifyForm.innerHTML.trim() !== '');
+              var hasShopifyFormContent = shopifyForm && (
+                shopifyForm.children.length > 0 || 
+                shopifyForm.shadowRoot || 
+                shopifyForm.innerHTML.trim() !== ''
+              );
               
-              if (!hasUpformContent && !hasShopifyFormContent && nativeForm) {
+              if (!hasShopifyFormContent && nativeForm) {
                 nativeForm.style.display = 'block';
               }
-            }, 1500);
+            }, 1800);
           });
         </script>
       </div>
