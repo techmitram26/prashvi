@@ -1,69 +1,112 @@
-<section class="py-8 md:py-12 bg-brand-bg relative overflow-hidden">
-  <div class="max-w-[1240px] w-[92%] mx-auto">
+<!-- Break out of theme's narrow container -->
+<style>
+  .container.max-w-3xl,
+  .prose.max-w-3xl {
+    max-width: 1200px !important;
+    width: 100% !important;
+  }
+  .prose {
+    max-width: 100% !important;
+  }
+  .prashvi-contact-card {
+    transition: all 0.2s ease;
+  }
+  .prashvi-contact-card:hover {
+    border-color: #8c6239 !important;
+    box-shadow: 0 2px 8px rgba(140, 98, 57, 0.08);
+  }
+  @media (max-width: 768px) {
+    .prashvi-contact-grid {
+      grid-template-columns: 1fr !important;
+      gap: 32px !important;
+    }
+  }
+</style>
+
+<section style="padding: 30px 0 60px 0; width: 100%; position: relative;">
+  <div style="max-width: 1200px; width: 92%; margin: 0 auto;">
+
     <!-- 2-COLUMN WIDE GRID -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+    <div class="prashvi-contact-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 50px; align-items: start; width: 100%;">
       
       <!-- LEFT COLUMN -->
-      <div class="lg:col-span-5 prashvi-contact-sidebar text-[#2b2b2b] leading-relaxed">
+      <div class="prashvi-contact-sidebar" style="color: #2b2b2b; line-height: 1.6;">
         
         <!-- Header / Intro -->
-        <div class="mb-6">
-          <span class="inline-block text-[11px] font-bold uppercase tracking-[2px] text-[#8c6239] mb-1.5">
+        <div style="margin-bottom: 24px;">
+          <span style="display: inline-block; font-size: 11px; font-weight: bold; text-transform: uppercase; letter-spacing: 2px; color: #8c6239; margin-bottom: 6px;">
             Customer Support
           </span>
-          <h1 class="text-2xl md:text-3xl font-serif font-bold text-[#1a1a1a] mb-2.5 leading-tight">
+          <h1 style="font-size: 28px; font-weight: bold; color: #1a1a1a; margin: 0 0 10px 0; line-height: 1.2; font-family: inherit;">
             We're Here to Help
           </h1>
-          <p class="text-sm text-[#666] leading-relaxed">
+          <p style="font-size: 14px; color: #666; margin: 0; line-height: 1.6;">
             Have a question about sizing, customizations, or order status? Reach out to our concierge team directly or fill out the form.
           </p>
         </div>
 
         <!-- Contact Cards List -->
-        <div class="flex flex-col gap-4 mb-6">
+        <div style="display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px;">
           
           <!-- WhatsApp Card -->
-          <a href="https://wa.me/919427305355" target="_blank" rel="noopener noreferrer" 
-             class="flex items-start gap-3.5 p-4 rounded-[10px] bg-[#faf8f5] border border-[#f0ebe4] no-underline text-inherit hover:border-[#8c6239]/40 transition duration-200">
-            <div class="w-10 h-10 rounded-lg bg-[#25D366] flex items-center justify-center flex-shrink-0">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
+          <a href="https://wa.me/917400697979" target="_blank" rel="noopener noreferrer" 
+             class="prashvi-contact-card"
+             style="text-decoration: none; color: inherit; display: flex; align-items: flex-start; gap: 14px; padding: 16px; border-radius: 10px; background: #faf8f5; border: 1px solid #f0ebe4; box-sizing: border-box;">
+            <div style="width: 42px; height: 42px; border-radius: 8px; background: #25D366; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="white" style="display: block;">
                 <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"></path>
               </svg>
             </div>
             <div>
-              <div class="text-[11px] uppercase font-bold text-[#8c6239] tracking-[1px]">WhatsApp Support</div>
-              <div class="text-[15px] font-semibold text-[#1a1a1a] mt-0.5">+91 94273 05355</div>
-              <div class="text-xs text-[#888] mt-0.5">Quick chats &amp; instant replies</div>
+              <div style="font-size: 11px; text-transform: uppercase; font-weight: bold; color: #8c6239; letter-spacing: 1px;">
+                WhatsApp Support
+              </div>
+              <div style="font-size: 15px; font-weight: 600; color: #1a1a1a; margin-top: 2px;">
+                +91 7400697979
+              </div>
+              <div style="font-size: 12px; color: #888; margin-top: 2px;">
+                Quick chats &amp; instant replies
+              </div>
             </div>
           </a>
 
           <!-- Email Card -->
           <a href="mailto:prashvithakar@gmail.com" 
-             class="flex items-start gap-3.5 p-4 rounded-[10px] bg-[#faf8f5] border border-[#f0ebe4] no-underline text-inherit hover:border-[#8c6239]/40 transition duration-200">
-            <div class="w-10 h-10 rounded-lg bg-[#8c6239] flex items-center justify-center flex-shrink-0">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+             class="prashvi-contact-card"
+             style="text-decoration: none; color: inherit; display: flex; align-items: flex-start; gap: 14px; padding: 16px; border-radius: 10px; background: #faf8f5; border: 1px solid #f0ebe4; box-sizing: border-box;">
+            <div style="width: 42px; height: 42px; border-radius: 8px; background: #8c6239; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: block;">
                 <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                 <polyline points="22,6 12,13 2,6"></polyline>
               </svg>
             </div>
             <div>
-              <div class="text-[11px] uppercase font-bold text-[#8c6239] tracking-[1px]">Email Concierge</div>
-              <div class="text-sm font-semibold text-[#1a1a1a] mt-0.5 break-all">prashvithakar@gmail.com</div>
-              <div class="text-xs text-[#888] mt-0.5">Order assistance &amp; queries</div>
+              <div style="font-size: 11px; text-transform: uppercase; font-weight: bold; color: #8c6239; letter-spacing: 1px;">
+                Email Concierge
+              </div>
+              <div style="font-size: 14px; font-weight: 600; color: #1a1a1a; margin-top: 2px; word-break: break-word;">
+                prashvithakar@gmail.com
+              </div>
+              <div style="font-size: 12px; color: #888; margin-top: 2px;">
+                Order assistance &amp; queries
+              </div>
             </div>
           </a>
 
           <!-- Studio Location Card -->
-          <div class="flex items-start gap-3.5 p-4 rounded-[10px] bg-[#faf8f5] border border-[#f0ebe4]">
-            <div class="w-10 h-10 rounded-lg bg-[#444] flex items-center justify-center flex-shrink-0">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <div class="prashvi-contact-card" 
+               style="display: flex; align-items: flex-start; gap: 14px; padding: 16px; border-radius: 10px; background: #faf8f5; border: 1px solid #f0ebe4; box-sizing: border-box;">
+            <div style="width: 42px; height: 42px; border-radius: 8px; background: #444; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: block;">
                 <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                 <circle cx="12" cy="10" r="3"></circle>
               </svg>
             </div>
             <div>
-              <div class="text-[11px] uppercase font-bold text-[#8c6239] tracking-[1px]">Design Studio</div>
-              <div class="text-[13px] font-medium text-[#333] mt-0.5 leading-relaxed">
+              <div style="font-size: 11px; text-transform: uppercase; font-weight: bold; color: #8c6239; letter-spacing: 1px;">
+                Design Studio
+              </div>
+              <div style="font-size: 13px; font-weight: 500; color: #333; margin-top: 2px; line-height: 1.5;">
                 A-75, Kanha Angan, Opposite Himalaya Party Plot, Near Waghodia Chokdi, Vadodara, Gujarat - 390019
               </div>
             </div>
@@ -72,23 +115,51 @@
         </div>
 
         <!-- Operating Hours -->
-        <div class="pt-3.5 border-t border-[#eee] flex items-center gap-2.5">
-          <span class="inline-block w-2 h-2 rounded-full bg-[#28a745] flex-shrink-0"></span>
-          <span class="text-xs text-[#777]">
-            Operating Hours: <strong class="text-[#333]">Mon – Sat (10:00 AM – 7:00 PM IST)</strong>
+        <div style="padding-top: 14px; border-top: 1px solid #eee; display: flex; align-items: center; gap: 10px;">
+          <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #28a745; flex-shrink: 0;"></span>
+          <span style="font-size: 12px; color: #777;">
+            Operating Hours: <strong style="color: #333;">Mon – Sat (10:00 AM – 7:00 PM IST)</strong>
           </span>
         </div>
 
       </div>
       <!-- END: LEFT COLUMN -->
 
-      <!-- RIGHT COLUMN: SHOPIFY FORMS EMBED -->
-      <div class="lg:col-span-7 w-full bg-white p-6 md:p-8 rounded-xl shadow-sm border border-[#ede7df]/80">
+      <!-- RIGHT COLUMN: CONTACT FORM -->
+      <div style="width: 100%;">
+        <!-- Upform Embed Container -->
+        <div class="upform-container" data-id="42f704"></div>
+
         <!-- Shopify Forms App Embed -->
         <div class="shopify-forms-embed" data-form-id="{{ section.settings.form_id | default: '1166894' }}"></div>
-        
-        <!-- Upform Embed Fallback (if upform is used) -->
-        <div class="upform-container" style="display: none !important;" data-id="42f704"></div>
+
+        <!-- Native Theme Form Fallback (shows if neither app form loads) -->
+        <div id="prashvi-native-form" style="display: none;">
+          <div style="background: #ffffff; padding: 24px; border-radius: 12px; border: 1px solid #ede7df; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+            <div style="text-align: center; margin-bottom: 20px;">
+              <h3 style="font-size: 16px; font-weight: 600; color: #1a1a1a; margin: 0 0 6px 0;">Got a question or need assistance?</h3>
+              <p style="font-size: 13px; color: #777; margin: 0;">Send us a message below!</p>
+            </div>
+            {% render 'contact-form' %}
+          </div>
+        </div>
+
+        <script>
+          document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(function() {
+              var upform = document.querySelector('.upform-container');
+              var shopifyForm = document.querySelector('.shopify-forms-embed');
+              var nativeForm = document.getElementById('prashvi-native-form');
+              
+              var hasUpformContent = upform && (upform.children.length > 0 || upform.innerHTML.trim() !== '');
+              var hasShopifyFormContent = shopifyForm && (shopifyForm.children.length > 0 || shopifyForm.shadowRoot || shopifyForm.innerHTML.trim() !== '');
+              
+              if (!hasUpformContent && !hasShopifyFormContent && nativeForm) {
+                nativeForm.style.display = 'block';
+              }
+            }, 1500);
+          });
+        </script>
       </div>
       <!-- END: RIGHT COLUMN -->
 
