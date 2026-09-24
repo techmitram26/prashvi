@@ -127,6 +127,13 @@
 
       <!-- RIGHT COLUMN: CONTACT FORM -->
       <div style="width: 100%;">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when '@app' -%}
+              {% render block %}
+          {%- endcase -%}
+        {%- endfor -%}
+
         <!-- Shopify Forms App Embed -->
         <div class="shopify-forms-embed" data-form-id="{{ section.settings.form_id | default: '1166894' }}"></div>
 
@@ -146,6 +153,7 @@
             setTimeout(function() {
               var shopifyForm = document.querySelector('.shopify-forms-embed');
               var nativeForm = document.getElementById('prashvi-native-form');
+              var appBlocks = document.querySelectorAll('.shopify-section-contact-page .shopify-app-block');
               
               var hasShopifyFormContent = shopifyForm && (
                 shopifyForm.children.length > 0 || 
@@ -153,7 +161,9 @@
                 shopifyForm.innerHTML.trim() !== ''
               );
               
-              if (!hasShopifyFormContent && nativeForm) {
+              var hasAppBlockContent = appBlocks && appBlocks.length > 0;
+              
+              if (!hasShopifyFormContent && !hasAppBlockContent && nativeForm) {
                 nativeForm.style.display = 'block';
               }
             }, 1800);
@@ -175,6 +185,11 @@
       "id": "form_id",
       "label": "Shopify Form ID",
       "default": "1166894"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
     }
   ],
   "presets": [
