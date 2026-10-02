@@ -152,7 +152,7 @@
                 name="sort_by"
                 class="bg-transparent border-none text-xs font-bold text-brand-text focus:ring-0 cursor-pointer p-1 uppercase"
                 @change="updateResults">
-                {%- assign sort_by = collection.sort_by | default: 'price-ascending' -%}
+                {%- assign sort_by = collection.sort_by | default: 'most-relevant' -%}
                 {%- for option in collection.sort_options -%}
                   <option
                     value="{{ option.value }}"

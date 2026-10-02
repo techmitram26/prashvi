@@ -205,7 +205,7 @@ document.addEventListener('alpine:init', () => {
 
             const isCollectionPage = window.location.pathname.includes('/collections/');
             if (isCollectionPage && !params.has('sort_by')) {
-                params.set('sort_by', 'price-ascending');
+                params.set('sort_by', 'most-relevant');
                 window.history.replaceState({ searchQuery: this.searchQuery }, '', `${window.location.pathname}?${params.toString()}`);
                 this.$nextTick(() => this.updateResults(false));
             } else if (isCollectionPage && !params.has('filter.v.availability')) {
