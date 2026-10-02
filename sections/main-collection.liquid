@@ -124,7 +124,7 @@
                 </button>
               </div>
 
-              <div class="px-4 py-4 flex-1">
+              <div class="px-4 py-4 flex-1" id="FilterMobileSidebarContent">
                 {%- render 'collection-filters-form'
                   , collection: collection -%}
               </div>
@@ -132,6 +132,7 @@
               <div class="px-4 py-4 bg-white border-t border-brand-secondary/30">
                 <button
                   type="button"
+                  id="MobileResultsCountButton"
                   @click="showMobileFilters = false"
                   class="w-full bg-brand-primary text-white py-3 rounded-xl font-bold uppercase tracking-widest text-[10px]">
                   Show {{ collection.products_count }} Results
@@ -146,7 +147,7 @@
           <!-- Sorting & Stats -->
           <div class="flex justify-between items-center mb-4 pb-2 border-b border-brand-secondary/20 text-xs font-bold uppercase tracking-widest">
             <div id="ProductCount" class="text-brand-primary ">{{ collection.products_count }} Items</div>
-            <div class="flex items-center gap-2">
+            <div id="SortByContainer" class="flex items-center gap-2">
               <select
                 name="sort_by"
                 class="bg-transparent border-none text-xs font-bold text-brand-text focus:ring-0 cursor-pointer p-1 uppercase"

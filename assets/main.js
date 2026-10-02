@@ -208,6 +208,10 @@ document.addEventListener('alpine:init', () => {
                 params.set('sort_by', 'price-ascending');
                 window.history.replaceState({ searchQuery: this.searchQuery }, '', `${window.location.pathname}?${params.toString()}`);
                 this.$nextTick(() => this.updateResults(false));
+            } else if (isCollectionPage && !params.has('filter.v.availability')) {
+                // Shopify renders inaccurate un-faceted variant counts (e.g. 20 / 21) on initial page load
+                // Asynchronously fetch accurate faceted availability filter counts and update the sidebars
+                this.$nextTick(() => this.refreshAvailabilityCounts());
             }
 
             window.addEventListener('popstate', () => {
@@ -378,6 +382,20 @@ document.addEventListener('alpine:init', () => {
                     currentSidebar.innerHTML = newSidebar.innerHTML;
                 }
 
+                // Update Mobile Sidebar
+                const newMobileSidebar = doc.getElementById('FilterMobileSidebarContent');
+                const currentMobileSidebar = document.getElementById('FilterMobileSidebarContent');
+                if (newMobileSidebar && currentMobileSidebar) {
+                    currentMobileSidebar.innerHTML = newMobileSidebar.innerHTML;
+                }
+
+                // Update Mobile Results Count Button
+                const newMobileBtn = doc.getElementById('MobileResultsCountButton');
+                const currentMobileBtn = document.getElementById('MobileResultsCountButton');
+                if (newMobileBtn && currentMobileBtn) {
+                    currentMobileBtn.innerHTML = newMobileBtn.innerHTML;
+                }
+
                 // Update URL
                 if (pushState) {
                     window.history.pushState({ searchQuery: cleanQuery }, '', ajaxUrl);
@@ -390,6 +408,43 @@ document.addEventListener('alpine:init', () => {
                 console.error('Search update failed', e);
             } finally {
                 this.loading = false;
+            }
+        },
+
+        async refreshAvailabilityCounts() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                params.set('filter.v.availability', '1');
+                const fetchUrl = `${window.location.pathname}?${params.toString()}`;
+
+                const res = await fetch(fetchUrl);
+                if (!res.ok) return;
+
+                const htmlText = await res.text();
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(htmlText, 'text/html');
+
+                const updateCountSpans = (sourceContainer, targetContainer) => {
+                    if (!sourceContainer || !targetContainer) return;
+                    const srcInputs = sourceContainer.querySelectorAll('input[name="filter.v.availability"]');
+                    const targetInputs = targetContainer.querySelectorAll('input[name="filter.v.availability"]');
+
+                    targetInputs.forEach((input) => {
+                        const matchingSrc = Array.from(srcInputs).find(i => i.value === input.value);
+                        if (matchingSrc) {
+                            const srcCountSpan = matchingSrc.closest('label')?.querySelector('span:last-child');
+                            const targetCountSpan = input.closest('label')?.querySelector('span:last-child');
+                            if (srcCountSpan && targetCountSpan) {
+                                targetCountSpan.textContent = srcCountSpan.textContent;
+                            }
+                        }
+                    });
+                };
+
+                updateCountSpans(doc.getElementById('FilterSidebarContent'), document.getElementById('FilterSidebarContent'));
+                updateCountSpans(doc.getElementById('FilterMobileSidebarContent'), document.getElementById('FilterMobileSidebarContent'));
+            } catch (e) {
+                console.error('Failed to refresh availability counts', e);
             }
         },
 
