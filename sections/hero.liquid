@@ -38,25 +38,36 @@
           x-transition:leave-start="opacity-100 scale-100"
           x-transition:leave-end="opacity-0 scale-105"
           {{ block.shopify_attributes }}>
-          {% if block.settings.image != blank %}
-            <div class="hidden md:block w-full h-full">
-              {{ block.settings.image | image_url: width: 2000 | image_tag: class: 'w-full h-full object-cover object-center' }}
-            </div>
-            <div class="md:hidden w-full h-full">
-              {% if block.settings.mobile_image != blank %}
-                {{ block.settings.mobile_image | image_url: width: 800 | image_tag: class: 'w-full h-full object-cover object-center' }}
-              {% else %}
-                {{ block.settings.image | image_url: width: 800 | image_tag: class: 'w-full h-full object-cover object-center' }}
-              {% endif %}
-            </div>
+          {% assign slide_link = block.settings.link | default: section.settings.button_link %}
+          {% if slide_link != blank %}
+            <a href="{{ slide_link }}" class="block w-full h-full cursor-pointer">
           {% else %}
-            {% assign hero_asset = 'hero-0' | append: forloop.index | append: '.jpg' %}
             <div class="w-full h-full">
-              <img src="{{ hero_asset | asset_url }}" alt="PRASHVI THE LABEL" class="w-full h-full object-cover object-center" loading="eager">
+          {% endif %}
+            {% if block.settings.image != blank %}
+              <div class="hidden md:block w-full h-full">
+                {{ block.settings.image | image_url: width: 2000 | image_tag: class: 'w-full h-full object-cover object-center' }}
+              </div>
+              <div class="md:hidden w-full h-full">
+                {% if block.settings.mobile_image != blank %}
+                  {{ block.settings.mobile_image | image_url: width: 800 | image_tag: class: 'w-full h-full object-cover object-center' }}
+                {% else %}
+                  {{ block.settings.image | image_url: width: 800 | image_tag: class: 'w-full h-full object-cover object-center' }}
+                {% endif %}
+              </div>
+            {% else %}
+              {% assign hero_asset = 'hero-0' | append: forloop.index | append: '.jpg' %}
+              <div class="w-full h-full">
+                <img src="{{ hero_asset | asset_url }}" alt="PRASHVI THE LABEL" class="w-full h-full object-cover object-center" loading="eager">
+              </div>
+            {% endif %}
+            <!-- Clean overlay without dark tint -->
+            <div class="absolute inset-0"></div>
+          {% if slide_link != blank %}
+            </a>
+          {% else %}
             </div>
           {% endif %}
-          <!-- Clean overlay without dark tint -->
-          <div class="absolute inset-0"></div>
         </div>
       {% endfor %}
       <!-- Navigation Arrows -->
@@ -106,7 +117,12 @@
         </div>
       {% endif %}
     {% else %}
-      <div class="w-full h-full bg-gradient-to-br from-brand-secondary to-brand-secondary/20 flex items-center justify-center">
+      {% assign hero_link = section.settings.button_link %}
+      {% if hero_link != blank %}
+        <a href="{{ hero_link }}" class="block relative w-full h-full cursor-pointer bg-gradient-to-br from-brand-secondary to-brand-secondary/20">
+      {% else %}
+        <div class="relative w-full h-full bg-gradient-to-br from-brand-secondary to-brand-secondary/20 flex items-center justify-center">
+      {% endif %}
         {% if section.settings.image != blank %}
           <div class="hidden md:block w-full h-full">
             {{ section.settings.image | image_url: width: 2000 | image_tag: class: 'w-full h-full object-cover object-center' }}
@@ -123,7 +139,13 @@
             <img src="{{ 'hero-01.jpg' | asset_url }}" alt="PRASHVI THE LABEL" class="w-full h-full object-cover object-center" loading="eager">
           </div>
         {% endif %}
-      </div>
+        <!-- Clean overlay -->
+        <div class="absolute inset-0"></div>
+      {% if hero_link != blank %}
+        </a>
+      {% else %}
+        </div>
+      {% endif %}
     {% endif %}
   </div>
 </section>
@@ -180,6 +202,11 @@
           "type": "image_picker",
           "id": "mobile_image",
           "label": "Mobile Poster Image"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Slide Link"
         }
       ]
     }

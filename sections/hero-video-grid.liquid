@@ -8,20 +8,24 @@
           {% if forloop.index == 2 %}
             {% assign mobile_class = 'block' %}
           {% endif %}
+          {% assign card_link = block.settings.link | default: section.settings.link | default: '/collections/all' %}
           <div class="{{ mobile_class }} relative w-full overflow-hidden bg-black group" style="aspect-ratio: 9 / 16;" {{ block.shopify_attributes }}>
-            {% if block.settings.video_mp4 != blank %}
-              <video class="absolute inset-0 w-full h-full object-cover object-center" autoplay muted loop playsinline poster="{{ block.settings.image | image_url: width: 800 }}">
-                <source src="{{ block.settings.video_mp4 }}" type="video/mp4">
-              </video>
-            {% elsif block.settings.image != blank %}
-              <img src="{{ block.settings.image | image_url: width: 800 }}" alt="PRASHVI Couture" class="absolute inset-0 w-full h-full object-cover object-center" loading="eager">
-            {% else %}
-              {% assign hero_video_asset = 'reel-0' | append: forloop.index | append: '.mp4' %}
-              {% assign hero_image_asset = 'hero-0' | append: forloop.index | append: '.jpg' %}
-              <video class="absolute inset-0 w-full h-full object-cover object-center" autoplay muted loop playsinline poster="{{ hero_image_asset | asset_url }}">
-                <source src="{{ hero_video_asset | asset_url }}" type="video/mp4">
-              </video>
-            {% endif %}
+            <a href="{{ card_link }}" class="block w-full h-full cursor-pointer relative">
+              {% if block.settings.video_mp4 != blank %}
+                <video class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none" autoplay muted loop playsinline poster="{{ block.settings.image | image_url: width: 800 }}">
+                  <source src="{{ block.settings.video_mp4 }}" type="video/mp4">
+                </video>
+              {% elsif block.settings.image != blank %}
+                <img src="{{ block.settings.image | image_url: width: 800 }}" alt="PRASHVI Couture" class="absolute inset-0 w-full h-full object-cover object-center" loading="eager">
+              {% else %}
+                {% assign hero_video_asset = 'reel-0' | append: forloop.index | append: '.mp4' %}
+                {% assign hero_image_asset = 'hero-0' | append: forloop.index | append: '.jpg' %}
+                <video class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none" autoplay muted loop playsinline poster="{{ hero_image_asset | asset_url }}">
+                  <source src="{{ hero_video_asset | asset_url }}" type="video/mp4">
+                </video>
+              {% endif %}
+              <div class="absolute inset-0 z-10"></div>
+            </a>
           </div>
         {% endfor %}
       {% else %}
@@ -33,10 +37,14 @@
           {% endif %}
           {% assign hero_video_asset = 'reel-0' | append: i | append: '.mp4' %}
           {% assign hero_image_asset = 'hero-0' | append: i | append: '.jpg' %}
+          {% assign card_link = section.settings.link | default: '/collections/all' %}
           <div class="{{ mobile_class }} relative w-full overflow-hidden bg-black group" style="aspect-ratio: 9 / 16;">
-            <video class="absolute inset-0 w-full h-full object-cover object-center" autoplay muted loop playsinline poster="{{ hero_image_asset | asset_url }}">
-              <source src="{{ hero_video_asset | asset_url }}" type="video/mp4">
-            </video>
+            <a href="{{ card_link }}" class="block w-full h-full cursor-pointer relative">
+              <video class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none" autoplay muted loop playsinline poster="{{ hero_image_asset | asset_url }}">
+                <source src="{{ hero_video_asset | asset_url }}" type="video/mp4">
+              </video>
+              <div class="absolute inset-0 z-10"></div>
+            </a>
           </div>
         {% endfor %}
       {% endif %}
@@ -53,6 +61,12 @@
       "id": "title",
       "label": "Heading",
       "default": "PRASHVI THE LABEL"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Default Collection Link",
+      "default": "/collections/all"
     }
   ],
   "blocks": [
@@ -69,6 +83,11 @@
           "type": "image_picker",
           "id": "image",
           "label": "Poster Image"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Card Link"
         }
       ]
     }
