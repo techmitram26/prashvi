@@ -107,6 +107,19 @@
         "heading": "Shop the Reel"
       }
     },
+    "hero_2": {
+      "type": "hero",
+      "custom_css": [
+        ".hero-template--22248190410941__hero_2 {margin-top: 16px; margin-bottom: 16px;}"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/Aesthetic_Fashion_Brand_Website_Advertising_Header_Popups_jpg.jpg",
+        "title": "Crafted with Passion, Designed with Imagination",
+        "description": "Handcrafted outfits that add elegance, grace, and a touch of traditional artistry to your wardrobe.",
+        "button_text": "Shop the Collection",
+        "button_link": "shopify://collections/festive-edit"
+      }
+    },
     "hero_text": {
       "type": "hero-text",
       "settings": {
@@ -183,16 +196,6 @@
         "heading_prefix": "",
         "collection_list": [],
         "limit": 10
-      }
-    },
-    "hero_2": {
-      "type": "hero",
-      "settings": {
-        "image": "shopify://shop_images/Aesthetic_Fashion_Brand_Website_Advertising_Header_Popups_jpg.jpg",
-        "title": "Crafted with Passion, Designed with Imagination",
-        "description": "Handcrafted outfits that add elegance, grace, and a touch of traditional artistry to your wardrobe.",
-        "button_text": "Shop the Collection",
-        "button_link": ""
       }
     },
     "multi_collection_sliders_2": {
@@ -333,13 +336,13 @@
   "order": [
     "hero_3",
     "video_slider_1",
+    "hero_2",
     "hero_text",
     "best_seller_slider",
     "17701436259a0f51c8",
     "story_grid_1",
     "featured_collections",
     "multi_collection_sliders_1",
-    "hero_2",
     "multi_collection_sliders_2",
     "hero_1",
     "story_grid_2",
