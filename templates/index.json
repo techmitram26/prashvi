@@ -16,21 +16,24 @@
           "type": "image",
           "settings": {
             "video_mp4": "https://cdn.shopify.com/videos/c/o/v/dd3896f56362466aac93767152b7b08a.mp4",
-            "image": "shopify://shop_images/SaveClip.App_572719773_17978548919927616_5095814672271762295_n.jpg"
+            "image": "shopify://shop_images/SaveClip.App_572719773_17978548919927616_5095814672271762295_n.jpg",
+            "link": ""
           }
         },
         "image_6yDKWC": {
           "type": "image",
           "settings": {
             "video_mp4": "https://cdn.shopify.com/videos/c/o/v/647315125443477a8f343960eacd4732.mp4",
-            "image": "shopify://shop_images/SaveClip.App_773209362_18014011916927616_3298088345199545652_n.jpg"
+            "image": "shopify://shop_images/SaveClip.App_773209362_18014011916927616_3298088345199545652_n.jpg",
+            "link": ""
           }
         },
         "image_9mnWUB": {
           "type": "image",
           "settings": {
             "video_mp4": "https://cdn.shopify.com/videos/c/o/v/d390948823d940b1bdf8f7bad1818160.mp4",
-            "image": "shopify://shop_images/SaveClip.App_569098396_17977506242927616_2023955525019465664_n.jpg"
+            "image": "shopify://shop_images/SaveClip.App_569098396_17977506242927616_2023955525019465664_n.jpg",
+            "link": ""
           }
         }
       },
@@ -40,7 +43,8 @@
         "image_9mnWUB"
       ],
       "settings": {
-        "title": "Crafted with Passion, Designed with Imagination"
+        "title": "Crafted with Passion, Designed with Imagination",
+        "link": "shopify://collections/all"
       }
     },
     "video_slider_1": {
@@ -234,98 +238,250 @@
     "testimonials": {
       "type": "testimonials",
       "blocks": {
-        "testimonial_1": {
-          "type": "testimonial",
+        "media_item_wbqLG9": {
+          "type": "media_item",
           "settings": {
-            "quote": "Absolutely love my new lehenga! The quality is amazing and the colors are so vibrant.",
-            "author_name": "Sneha",
-            "author_location": "New Delhi"
+            "video_url": "",
+            "customer_image": "shopify://shop_images/review_8.jpg",
+            "quote": "",
+            "author_name": "",
+            "author_location": ""
           }
         },
-        "testimonial_2": {
-          "type": "testimonial",
+        "media_item_wHi77i": {
+          "type": "media_item",
           "settings": {
-            "quote": "The custom outfits were the highlight of our wedding. So beautiful and unique!",
-            "author_name": "Rahul",
-            "author_location": "Mumbai"
+            "video_url": "",
+            "customer_image": "shopify://shop_images/review_10.jpg",
+            "quote": "",
+            "author_name": "",
+            "author_location": ""
           }
         },
-        "testimonial_3": {
-          "type": "testimonial",
+        "media_item_xLLChd": {
+          "type": "media_item",
           "settings": {
-            "quote": "PRASHVI THE LABEL outfits are my go-to choice for every occasion. Always a hit!",
-            "author_name": "Priya",
-            "author_location": "Bangalore"
+            "video_url": "",
+            "customer_image": "shopify://shop_images/review_9.jpg",
+            "quote": "",
+            "author_name": "",
+            "author_location": ""
           }
         },
-        "testimonial_4": {
-          "type": "testimonial",
+        "media_item_4H8mXV": {
+          "type": "media_item",
           "settings": {
-            "quote": "The attention to detail in these handmade garments is incredible. I feel so elegant wearing them.",
-            "author_name": "Anjali",
-            "author_location": "Pune"
+            "video_url": "",
+            "customer_image": "shopify://shop_images/review_12.jpg",
+            "quote": "",
+            "author_name": "",
+            "author_location": ""
           }
         },
-        "testimonial_MJUTMC": {
-          "type": "testimonial",
+        "media_item_xkXytN": {
+          "type": "media_item",
           "settings": {
-            "quote": "Absolutely love my new outfit! The quality of the fabric is amazing and the design is so beautiful.",
-            "author_name": "Sneha",
-            "author_location": "New Delhi"
+            "video_url": "",
+            "customer_image": "shopify://shop_images/review_25.jpg",
+            "quote": "",
+            "author_name": "",
+            "author_location": ""
           }
         },
-        "testimonial_5": {
-          "type": "testimonial",
+        "media_item_aTKLgY": {
+          "type": "media_item",
           "settings": {
-            "quote": "Great collection! The sustainable approach is what drew me in, and the products didn't disappoint.",
-            "author_name": "Vikram",
-            "author_location": "Jaipur"
+            "video_url": "",
+            "customer_image": "shopify://shop_images/review_11.jpg",
+            "quote": "",
+            "author_name": "",
+            "author_location": ""
           }
         },
-        "testimonial_6": {
-          "type": "testimonial",
+        "media_item_t4yBEg": {
+          "type": "media_item",
           "settings": {
-            "quote": "I ordered a personalized set for my sister's baby shower. It was the most talked-about gift!",
-            "author_name": "Megha",
-            "author_location": "Hyderabad"
+            "video_url": "",
+            "customer_image": "shopify://shop_images/review_13.jpg",
+            "quote": "",
+            "author_name": "",
+            "author_location": ""
           }
         },
-        "testimonial_7": {
-          "type": "testimonial",
+        "media_item_JJ6Tcj": {
+          "type": "media_item",
           "settings": {
-            "quote": "Elegant and sturdy. You can tell real passion went into making these. Highly recommended!",
-            "author_name": "Karan",
-            "author_location": "Chandigarh"
+            "video_url": "",
+            "customer_image": "shopify://shop_images/review_15.jpg",
+            "quote": "",
+            "author_name": "",
+            "author_location": ""
           }
         },
-        "testimonial_8": {
-          "type": "testimonial",
+        "media_item_LtYgeV": {
+          "type": "media_item",
           "settings": {
-            "quote": "Finally found a brand that balances traditional craft with modern aesthetics perfectly.",
-            "author_name": "Sonal",
-            "author_location": "Kolkata"
+            "video_url": "",
+            "customer_image": "shopify://shop_images/review_14.jpg",
+            "quote": "",
+            "author_name": "",
+            "author_location": ""
           }
         },
-        "testimonial_9": {
-          "type": "testimonial",
+        "media_item_ezUm6P": {
+          "type": "media_item",
           "settings": {
-            "quote": "The packaging was minimal and eco-friendly. The outfits look even better in person!",
-            "author_name": "Arjun",
-            "author_location": "Chennai"
+            "video_url": "",
+            "customer_image": "shopify://shop_images/review_17.jpg",
+            "quote": "",
+            "author_name": "",
+            "author_location": ""
+          }
+        },
+        "media_item_ahYYzn": {
+          "type": "media_item",
+          "settings": {
+            "video_url": "",
+            "customer_image": "shopify://shop_images/review_18.jpg",
+            "quote": "",
+            "author_name": "",
+            "author_location": ""
+          }
+        },
+        "media_item_6XMFcf": {
+          "type": "media_item",
+          "settings": {
+            "video_url": "",
+            "customer_image": "shopify://shop_images/review_16.jpg",
+            "quote": "",
+            "author_name": "",
+            "author_location": ""
+          }
+        },
+        "media_item_hMxzQ8": {
+          "type": "media_item",
+          "settings": {
+            "video_url": "",
+            "customer_image": "shopify://shop_images/review_19.jpg",
+            "quote": "",
+            "author_name": "",
+            "author_location": ""
+          }
+        },
+        "media_item_kXTpam": {
+          "type": "media_item",
+          "settings": {
+            "video_url": "",
+            "customer_image": "shopify://shop_images/review_20.jpg",
+            "quote": "",
+            "author_name": "",
+            "author_location": ""
+          }
+        },
+        "media_item_rWAYGE": {
+          "type": "media_item",
+          "settings": {
+            "video_url": "",
+            "customer_image": "shopify://shop_images/review_21.jpg",
+            "quote": "",
+            "author_name": "",
+            "author_location": ""
+          }
+        },
+        "media_item_ck4ryE": {
+          "type": "media_item",
+          "settings": {
+            "video_url": "",
+            "customer_image": "shopify://shop_images/review_24.jpg",
+            "quote": "",
+            "author_name": "",
+            "author_location": ""
+          }
+        },
+        "media_item_HVeRLh": {
+          "type": "media_item",
+          "settings": {
+            "video_url": "",
+            "customer_image": "shopify://shop_images/review_23.jpg",
+            "quote": "",
+            "author_name": "",
+            "author_location": ""
+          }
+        },
+        "media_item_TXcccY": {
+          "type": "media_item",
+          "settings": {
+            "video_url": "",
+            "customer_image": "shopify://shop_images/review_27.jpg",
+            "quote": "",
+            "author_name": "",
+            "author_location": ""
+          }
+        },
+        "media_item_H3YPYX": {
+          "type": "media_item",
+          "settings": {
+            "video_url": "",
+            "customer_image": "shopify://shop_images/review_33.jpg",
+            "quote": "",
+            "author_name": "",
+            "author_location": ""
+          }
+        },
+        "media_item_WGQtwR": {
+          "type": "media_item",
+          "settings": {
+            "video_url": "",
+            "customer_image": "shopify://shop_images/review_28.jpg",
+            "quote": "",
+            "author_name": "",
+            "author_location": ""
+          }
+        },
+        "media_item_DCjWqc": {
+          "type": "media_item",
+          "settings": {
+            "video_url": "",
+            "customer_image": "shopify://shop_images/review_1.jpg",
+            "quote": "",
+            "author_name": "",
+            "author_location": ""
+          }
+        },
+        "media_item_DkFetC": {
+          "type": "media_item",
+          "settings": {
+            "video_url": "",
+            "customer_image": "shopify://shop_images/review_2.jpg",
+            "quote": "",
+            "author_name": "",
+            "author_location": ""
           }
         }
       },
       "block_order": [
-        "testimonial_1",
-        "testimonial_2",
-        "testimonial_3",
-        "testimonial_4",
-        "testimonial_MJUTMC",
-        "testimonial_5",
-        "testimonial_6",
-        "testimonial_7",
-        "testimonial_8",
-        "testimonial_9"
+        "media_item_wbqLG9",
+        "media_item_wHi77i",
+        "media_item_xLLChd",
+        "media_item_4H8mXV",
+        "media_item_xkXytN",
+        "media_item_aTKLgY",
+        "media_item_t4yBEg",
+        "media_item_JJ6Tcj",
+        "media_item_LtYgeV",
+        "media_item_ezUm6P",
+        "media_item_ahYYzn",
+        "media_item_6XMFcf",
+        "media_item_hMxzQ8",
+        "media_item_kXTpam",
+        "media_item_rWAYGE",
+        "media_item_ck4ryE",
+        "media_item_HVeRLh",
+        "media_item_TXcccY",
+        "media_item_H3YPYX",
+        "media_item_WGQtwR",
+        "media_item_DCjWqc",
+        "media_item_DkFetC"
       ],
       "settings": {
         "title": "Cherished by Many",

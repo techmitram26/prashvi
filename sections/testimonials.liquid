@@ -103,13 +103,13 @@
           {% endif %}
 
           <div 
-            class="flex-none snap-start w-[180px] sm:w-[210px] md:w-[240px] lg:w-[260px]" 
+            class="flex-none snap-start w-[145px] sm:w-[175px] md:w-[195px] lg:w-[215px]" 
             {{ block.shopify_attributes }}>
             
             <div class="rounded-2xl border border-brand-secondary/30 overflow-hidden bg-stone-900 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col group/card">
               
-              <!-- Fixed height visual container (approx 260px on mobile, 320px on desktop) -->
-              <div class="relative w-full h-[260px] sm:h-[300px] md:h-[330px] overflow-hidden bg-black">
+              <!-- Fixed height visual container (compact height) -->
+              <div class="relative w-full h-[200px] sm:h-[235px] md:h-[260px] overflow-hidden bg-black">
                 
                 {% if has_video %}
                   <!-- Video Card -->
