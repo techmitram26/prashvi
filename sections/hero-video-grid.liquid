@@ -9,7 +9,7 @@
             {% assign mobile_class = 'block' %}
           {% endif %}
           {% assign card_link = block.settings.link | default: section.settings.link | default: '/collections/all' %}
-          <div class="{{ mobile_class }} relative w-full overflow-hidden bg-black group max-h-[75vh] md:max-h-[82vh]" style="aspect-ratio: 9 / 15;" {{ block.shopify_attributes }}>
+          <div class="{{ mobile_class }} relative w-full overflow-hidden bg-black group max-h-[65vh] md:max-h-[72vh]" style="aspect-ratio: 9 / 13.5;" {{ block.shopify_attributes }}>
             <a href="{{ card_link }}" class="block w-full h-full cursor-pointer relative">
               {% if block.settings.video_mp4 != blank %}
                 <video class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none" autoplay muted loop playsinline poster="{{ block.settings.image | image_url: width: 800 }}">
@@ -38,7 +38,7 @@
           {% assign hero_video_asset = 'reel-0' | append: i | append: '.mp4' %}
           {% assign hero_image_asset = 'hero-0' | append: i | append: '.jpg' %}
           {% assign card_link = section.settings.link | default: '/collections/all' %}
-          <div class="{{ mobile_class }} relative w-full overflow-hidden bg-black group max-h-[75vh] md:max-h-[82vh]" style="aspect-ratio: 9 / 15;">
+          <div class="{{ mobile_class }} relative w-full overflow-hidden bg-black group max-h-[65vh] md:max-h-[72vh]" style="aspect-ratio: 9 / 13.5;">
             <a href="{{ card_link }}" class="block w-full h-full cursor-pointer relative">
               <video class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none" autoplay muted loop playsinline poster="{{ hero_image_asset | asset_url }}">
                 <source src="{{ hero_video_asset | asset_url }}" type="video/mp4">
