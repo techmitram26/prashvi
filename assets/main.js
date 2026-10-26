@@ -8,8 +8,18 @@ window.addToCart = function (event) {
     const target = event.target;
     let button = target.closest('button') || target.querySelector('button[type="submit"]');
 
-    const form = target.closest('form');
+    const form = target.closest('form') || document.querySelector('form[action*="/cart/add"]');
     if (!form) return;
+
+    // Ensure hidden id input reflects current variant selection
+    const alpineContainer = document.querySelector('[x-data*="productPage"]');
+    if (alpineContainer && window.Alpine) {
+        const alpineData = Alpine.$data(alpineContainer);
+        if (alpineData && alpineData.selectedVariantId) {
+            const idInput = form.querySelector('input[name="id"]');
+            if (idInput) idInput.value = alpineData.selectedVariantId;
+        }
+    }
 
     const formData = new FormData(form);
 
@@ -79,8 +89,18 @@ window.buyNow = function (event) {
 
     const target = event.target;
     const button = target.closest('button');
-    const form = target.closest('form');
+    const form = target.closest('form') || document.querySelector('form[action*="/cart/add"]');
     if (!form) return;
+
+    // Ensure hidden id input reflects current variant selection
+    const alpineContainer = document.querySelector('[x-data*="productPage"]');
+    if (alpineContainer && window.Alpine) {
+        const alpineData = Alpine.$data(alpineContainer);
+        if (alpineData && alpineData.selectedVariantId) {
+            const idInput = form.querySelector('input[name="id"]');
+            if (idInput) idInput.value = alpineData.selectedVariantId;
+        }
+    }
 
     const formData = new FormData(form);
 

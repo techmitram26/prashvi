@@ -234,13 +234,13 @@
             </div>
           {% endif %}
         </div>
-        <div style="padding: 0 16px;">
-          <a href="/checkout" class="block w-full text-center bg-black text-white font-bold py-3 rounded-xl hover:bg-slate-900 transition-all text-sm uppercase tracking-wider" style="height:44px;line-height:44px;padding:0;">
-            Proceed to Checkout
-          </a>
-        </div>
         <!-- Footer -->
         {% if cart.item_count > 0 %}
+          <div style="padding: 0 16px;">
+            <a href="/checkout" class="block w-full text-center bg-black text-white font-bold py-3 rounded-xl hover:bg-slate-900 transition-all text-sm uppercase tracking-wider" style="height:44px;line-height:44px;padding:0;">
+              Proceed to Checkout
+            </a>
+          </div>
           <div class="border-t border-slate-100 px-3 pt-2.5 pb-3 bg-white">
             <form action="{{ routes.cart_url }}" method="post" id="cart">
               

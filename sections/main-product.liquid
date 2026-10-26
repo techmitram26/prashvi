@@ -68,7 +68,9 @@
           const match = this.variants.find(function (v) {
             let optionsMatch = true;
             for (let i = 0; i < self.options.length; i++) {
-              if (v['option' + (i + 1)] !== self.options[i].selected) {
+              const vOpt = (v['option' + (i + 1)] || '').toString().trim();
+              const sOpt = (self.options[i].selected || '').toString().trim();
+              if (vOpt !== sOpt) {
                 optionsMatch = false;
                 break;
               }
@@ -85,6 +87,10 @@
           const variant = this.selectedVariant;
           if (variant) {
             this.selectedVariantId = variant.id;
+            const idInput = document.querySelector('form[action*="/cart/add"] input[name="id"]');
+            if (idInput) {
+              idInput.value = variant.id;
+            }
             if (variant.featured_media) {
               const mediaIndex = this.media.findIndex(m => m.id === variant.featured_media.id);
               if (mediaIndex !== -1) {
@@ -640,7 +646,7 @@
                 {% for value in split_values %}
                   {% assign clean_value = value | strip %}
                   <button type="button" class="px-4 py-2 text-sm border rounded-md transition-all duration-200"
-                    :class='(options[{{ forloop.parentloop.parentloop.index0 }}].selected === {{ clean_value | json | escape }} || options[{{ forloop.parentloop.parentloop.index0 }}].selected.includes({{ clean_value | json | escape }})) ? "border-brand-primary bg-brand-primary/5 text-brand-primary font-bold" : "border-gray-200 text-gray-600 hover:border-brand-primary/50"'
+                    :class='options[{{ forloop.parentloop.parentloop.index0 }}].selected === {{ clean_value | json | escape }} ? "border-brand-primary bg-brand-primary/5 text-brand-primary font-bold" : "border-gray-200 text-gray-600 hover:border-brand-primary/50"'
                     @click='options[{{ forloop.parentloop.parentloop.index0 }}].selected = {{ clean_value | json | escape }}; updateVariant()'>
                     {{ clean_value }}
                   </button>
