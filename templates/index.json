@@ -243,7 +243,7 @@
           "settings": {
             "video_url": "",
             "customer_image": "shopify://shop_images/review_8.jpg",
-            "quote": "",
+            "quote": "I loved it! Everyone was asking where I got it from ❤️",
             "author_name": "",
             "author_location": ""
           }
@@ -253,7 +253,7 @@
           "settings": {
             "video_url": "",
             "customer_image": "shopify://shop_images/review_10.jpg",
-            "quote": "",
+            "quote": "The outfit looked so pretty. Honestly, even better than I expected!",
             "author_name": "",
             "author_location": ""
           }
@@ -273,7 +273,7 @@
           "settings": {
             "video_url": "",
             "customer_image": "shopify://shop_images/review_12.jpg",
-            "quote": "",
+            "quote": "Thank you so much! I got so many compliments that day.",
             "author_name": "",
             "author_location": ""
           }
@@ -283,7 +283,7 @@
           "settings": {
             "video_url": "",
             "customer_image": "shopify://shop_images/review_25.jpg",
-            "quote": "",
+            "quote": "Just wanted to say the outfit was beautiful. Loved wearing it!",
             "author_name": "",
             "author_location": ""
           }
@@ -293,7 +293,7 @@
           "settings": {
             "video_url": "",
             "customer_image": "shopify://shop_images/review_11.jpg",
-            "quote": "",
+            "quote": "It was exactly what I was looking for. So happy I chose Prashvi.",
             "author_name": "",
             "author_location": ""
           }
@@ -313,6 +313,16 @@
           "settings": {
             "video_url": "",
             "customer_image": "shopify://shop_images/review_15.jpg",
+            "quote": "My family absolutely loved the outfit. Thank you for making it so special!",
+            "author_name": "",
+            "author_location": ""
+          }
+        },
+        "media_item_ezUm6P": {
+          "type": "media_item",
+          "settings": {
+            "video_url": "",
+            "customer_image": "shopify://shop_images/review_17.jpg",
             "quote": "",
             "author_name": "",
             "author_location": ""
@@ -328,32 +338,12 @@
             "author_location": ""
           }
         },
-        "media_item_ezUm6P": {
-          "type": "media_item",
-          "settings": {
-            "video_url": "",
-            "customer_image": "shopify://shop_images/review_17.jpg",
-            "quote": "",
-            "author_name": "",
-            "author_location": ""
-          }
-        },
-        "media_item_ahYYzn": {
-          "type": "media_item",
-          "settings": {
-            "video_url": "",
-            "customer_image": "shopify://shop_images/review_18.jpg",
-            "quote": "",
-            "author_name": "",
-            "author_location": ""
-          }
-        },
         "media_item_6XMFcf": {
           "type": "media_item",
           "settings": {
             "video_url": "",
             "customer_image": "shopify://shop_images/review_16.jpg",
-            "quote": "",
+            "quote": "I genuinely loved the detailing. It looked so beautiful in person",
             "author_name": "",
             "author_location": ""
           }
@@ -373,7 +363,7 @@
           "settings": {
             "video_url": "",
             "customer_image": "shopify://shop_images/review_20.jpg",
-            "quote": "",
+            "quote": "The fitting was perfect and the overall look was just amazing.",
             "author_name": "",
             "author_location": ""
           }
@@ -383,27 +373,7 @@
           "settings": {
             "video_url": "",
             "customer_image": "shopify://shop_images/review_21.jpg",
-            "quote": "",
-            "author_name": "",
-            "author_location": ""
-          }
-        },
-        "media_item_ck4ryE": {
-          "type": "media_item",
-          "settings": {
-            "video_url": "",
-            "customer_image": "shopify://shop_images/review_24.jpg",
-            "quote": "",
-            "author_name": "",
-            "author_location": ""
-          }
-        },
-        "media_item_HVeRLh": {
-          "type": "media_item",
-          "settings": {
-            "video_url": "",
-            "customer_image": "shopify://shop_images/review_23.jpg",
-            "quote": "",
+            "quote": "Wore it yesterday and got so many compliments. Thank you!",
             "author_name": "",
             "author_location": ""
           }
@@ -413,7 +383,7 @@
           "settings": {
             "video_url": "",
             "customer_image": "shopify://shop_images/review_27.jpg",
-            "quote": "",
+            "quote": "The colour looked even prettier in person. So glad I picked this one.",
             "author_name": "",
             "author_location": ""
           }
@@ -423,17 +393,7 @@
           "settings": {
             "video_url": "",
             "customer_image": "shopify://shop_images/review_33.jpg",
-            "quote": "",
-            "author_name": "",
-            "author_location": ""
-          }
-        },
-        "media_item_WGQtwR": {
-          "type": "media_item",
-          "settings": {
-            "video_url": "",
-            "customer_image": "shopify://shop_images/review_28.jpg",
-            "quote": "",
+            "quote": "Everyone loved the look! Already planning my next purchase.",
             "author_name": "",
             "author_location": ""
           }
@@ -443,7 +403,7 @@
           "settings": {
             "video_url": "",
             "customer_image": "shopify://shop_images/review_1.jpg",
-            "quote": "",
+            "quote": "It was so comfortable to carry and looked beautiful throughout the function.",
             "author_name": "",
             "author_location": ""
           }
@@ -453,7 +413,7 @@
           "settings": {
             "video_url": "",
             "customer_image": "shopify://shop_images/review_2.jpg",
-            "quote": "",
+            "quote": "My pictures turned out lovely. The outfit really made the whole look!",
             "author_name": "",
             "author_location": ""
           }
@@ -468,18 +428,14 @@
         "media_item_aTKLgY",
         "media_item_t4yBEg",
         "media_item_JJ6Tcj",
-        "media_item_LtYgeV",
         "media_item_ezUm6P",
-        "media_item_ahYYzn",
+        "media_item_LtYgeV",
         "media_item_6XMFcf",
         "media_item_hMxzQ8",
         "media_item_kXTpam",
         "media_item_rWAYGE",
-        "media_item_ck4ryE",
-        "media_item_HVeRLh",
         "media_item_TXcccY",
         "media_item_H3YPYX",
-        "media_item_WGQtwR",
         "media_item_DCjWqc",
         "media_item_DkFetC"
       ],
