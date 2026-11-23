@@ -53,16 +53,16 @@
         "video_item_7ccEyd": {
           "type": "video_item",
           "settings": {
-            "video": "shopify://files/videos/devi_video.mp4",
-            "product": "devi",
+            "video": "shopify://files/videos/prashvi_reel_1001.mp4",
+            "product": "georgette-lehenga-with-uppada-silk-handwork-blouse",
             "custom_title": ""
           }
         },
         "video_item_BiwmiV": {
           "type": "video_item",
           "settings": {
-            "video": "shopify://files/videos/taal_signature_video.mp4",
-            "product": "taal",
+            "video": "shopify://files/videos/prashvi_reel_1004.mp4",
+            "product": "banarasi-silk-crush-chinon-flared-lehenga-choli",
             "custom_title": ""
           }
         },
@@ -77,8 +77,8 @@
         "video_item_d4gPR7": {
           "type": "video_item",
           "settings": {
-            "video": "shopify://files/videos/navrangi-flare_video.mp4",
-            "product": "navrangi-flare",
+            "video": "shopify://files/videos/Prashvi Reel .mp4",
+            "product": "",
             "custom_title": ""
           }
         },
@@ -90,11 +90,19 @@
             "custom_title": ""
           }
         },
+        "video_item_NdfEnH": {
+          "type": "video_item",
+          "settings": {
+            "video": "shopify://files/videos/110A7249.MP4",
+            "product": "slub-silk-lehenga-with-chinon-silk-dupatta-2",
+            "custom_title": ""
+          }
+        },
         "video_item_L4Xkhp": {
           "type": "video_item",
           "settings": {
-            "video": "shopify://files/videos/raagini_video.mp4",
-            "product": "raagini",
+            "video": "shopify://files/videos/prashvi_reel_1005.mp4",
+            "product": "slub-silk-lehenga-with-jaipur-cotton",
             "custom_title": ""
           }
         }
@@ -105,6 +113,7 @@
         "video_item_VedVkD",
         "video_item_d4gPR7",
         "video_item_hKQXza",
+        "video_item_NdfEnH",
         "video_item_L4Xkhp"
       ],
       "settings": {
@@ -117,7 +126,7 @@
         ".hero-template--22248190410941__hero_2 {margin-top: 16px; margin-bottom: 16px;}"
       ],
       "settings": {
-        "image": "shopify://shop_images/Diwali_Elegance__Festive_Fashion_Collection.png",
+        "image": "shopify://shop_images/Wedding_Special_Offer_Banner.png",
         "title": "Crafted with Passion, Designed with Imagination",
         "description": "Handcrafted outfits that add elegance, grace, and a touch of traditional artistry to your wardrobe.",
         "button_text": "Shop the Collection",
@@ -148,10 +157,11 @@
       "settings": {
         "title": "A Story in Every Stitch",
         "subtitle": "Crafted to Inspire",
-        "image_1": "shopify://shop_images/SaveClip.App_774513623_18012854918927616_5187568527258616654_n.jpg",
+        "image_1": "shopify://shop_images/haldi.png",
         "link_1": "",
-        "image_2": "shopify://shop_images/SaveClip.App_572233262_17978548907927616_5612767337168737131_n.jpg",
+        "image_2": "shopify://shop_images/cocktail.png",
         "link_2": "",
+        "image_3": "shopify://shop_images/sangeet.png",
         "link_3": ""
       }
     },
@@ -215,8 +225,7 @@
     "hero_1": {
       "type": "hero",
       "settings": {
-        "image": "shopify://shop_images/Maroon_Gold_and_Red_Traditional_Handloom_Exhibition_Banner_Landscape-2.png",
-        "mobile_image": "shopify://shop_images/Maroon_Gold_and_Red_Traditional_Handloom_Exhibition_Banner_Landscape-2.png",
+        "image": "shopify://shop_images/Elegant_Bridal_Fashion_Edit.png",
         "title": "Crafted with Passion, Designed with Imagination",
         "description": "Handcrafted outfits that add elegance, grace, and a touch of traditional artistry to your wardrobe.",
         "button_text": "Shop the Collection",

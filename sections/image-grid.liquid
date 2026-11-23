@@ -17,74 +17,133 @@
       </div>
     {% endif %}
 
-    <!-- DESKTOP (>= md) -->
-    <div class="hidden md:grid md:grid-cols-2 gap-3">
+    {% assign has_image_3 = false %}
+    {% if section.settings.image_3 != blank %}
+      {% assign has_image_3 = true %}
+    {% endif %}
 
-      <!-- LEFT IMAGE -->
-      {% if section.settings.image_1 != blank %}
-        <a href="{{ section.settings.link_1 | default: '#' }}" class="group block relative overflow-hidden w-full rounded-2xl max-h-[460px] lg:max-h-[520px]">
-          {{ section.settings.image_1
-            | image_url: width: 1200
-            | image_tag:
-            class: 'w-full h-full max-h-[460px] lg:max-h-[520px] object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105'
-          }}
-        </a>
-      {% endif %}
+    {% if has_image_3 %}
+      <!-- 3-IMAGE LAYOUT -->
 
-      <!-- RIGHT IMAGE -->
-      {% if section.settings.image_2 != blank %}
-        <a href="{{ section.settings.link_2 | default: '#' }}" class="group block relative overflow-hidden w-full rounded-2xl max-h-[460px] lg:max-h-[520px]">
-          {{ section.settings.image_2
-            | image_url: width: 1200
-            | image_tag:
-            class: 'w-full h-full max-h-[460px] lg:max-h-[520px] object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105'
-          }}
-        </a>
-      {% endif %}
-
-    </div>
-
-
-    <!-- MOBILE (< md) -->
-    <div class="md:hidden space-y-2.5">
-
-      <!-- FIRST ROW: ONE IMAGE -->
-      {% if section.settings.image_1 != blank %}
-        <a href="{{ section.settings.link_1 | default: '#' }}" class="group block relative overflow-hidden w-full rounded-xl max-h-[360px]">
-          {{ section.settings.image_1
-            | image_url: width: 1000
-            | image_tag:
-            class: 'w-full h-full max-h-[360px] object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105'
-          }}
-        </a>
-      {% endif %}
-
-      <!-- SECOND ROW: TWO IMAGES -->
-      <div class="grid grid-cols-2 gap-2">
+      <!-- DESKTOP (>= md): 3 COLUMNS -->
+      <div class="hidden md:grid md:grid-cols-3 gap-4">
+        {% if section.settings.image_1 != blank %}
+          <a href="{{ section.settings.link_1 | default: '#' }}" class="group block relative overflow-hidden w-full rounded-2xl">
+            {{ section.settings.image_1
+              | image_url: width: 1000
+              | image_tag:
+              class: 'w-full h-auto object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105'
+            }}
+          </a>
+        {% endif %}
 
         {% if section.settings.image_2 != blank %}
-          <a href="{{ section.settings.link_2 | default: '#' }}" class="group block relative overflow-hidden w-full rounded-xl max-h-[220px]">
+          <a href="{{ section.settings.link_2 | default: '#' }}" class="group block relative overflow-hidden w-full rounded-2xl">
             {{ section.settings.image_2
-              | image_url: width: 800
+              | image_url: width: 1000
               | image_tag:
-              class: 'w-full h-full max-h-[220px] object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105'
+              class: 'w-full h-auto object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105'
             }}
           </a>
         {% endif %}
 
         {% if section.settings.image_3 != blank %}
-          <a href="{{ section.settings.link_3 | default: '#' }}" class="group block relative overflow-hidden w-full rounded-xl max-h-[220px]">
+          <a href="{{ section.settings.link_3 | default: '#' }}" class="group block relative overflow-hidden w-full rounded-2xl">
             {{ section.settings.image_3
+              | image_url: width: 1000
+              | image_tag:
+              class: 'w-full h-auto object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105'
+            }}
+          </a>
+        {% endif %}
+      </div>
+
+      <!-- MOBILE (< md): 3 STACKED OR GRID -->
+      <div class="md:hidden space-y-3">
+        {% if section.settings.image_1 != blank %}
+          <a href="{{ section.settings.link_1 | default: '#' }}" class="group block relative overflow-hidden w-full rounded-xl">
+            {{ section.settings.image_1
               | image_url: width: 800
               | image_tag:
-              class: 'w-full h-full max-h-[220px] object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105'
+              class: 'w-full h-auto object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105'
             }}
           </a>
         {% endif %}
 
+        <div class="grid grid-cols-2 gap-2.5">
+          {% if section.settings.image_2 != blank %}
+            <a href="{{ section.settings.link_2 | default: '#' }}" class="group block relative overflow-hidden w-full rounded-xl">
+              {{ section.settings.image_2
+                | image_url: width: 800
+                | image_tag:
+                class: 'w-full h-auto object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105'
+              }}
+            </a>
+          {% endif %}
+
+          {% if section.settings.image_3 != blank %}
+            <a href="{{ section.settings.link_3 | default: '#' }}" class="group block relative overflow-hidden w-full rounded-xl">
+              {{ section.settings.image_3
+                | image_url: width: 800
+                | image_tag:
+                class: 'w-full h-auto object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105'
+              }}
+            </a>
+          {% endif %}
+        </div>
       </div>
 
-    </div>
+    {% else %}
+      <!-- 2-IMAGE LAYOUT (FALLBACK WHEN ONLY 2 IMAGES ARE SET) -->
+
+      <!-- DESKTOP (>= md) -->
+      <div class="hidden md:grid md:grid-cols-2 gap-3">
+        {% if section.settings.image_1 != blank %}
+          <a href="{{ section.settings.link_1 | default: '#' }}" class="group block relative overflow-hidden w-full rounded-2xl max-h-[460px] lg:max-h-[520px]">
+            {{ section.settings.image_1
+              | image_url: width: 1200
+              | image_tag:
+              class: 'w-full h-full max-h-[460px] lg:max-h-[520px] object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105'
+            }}
+          </a>
+        {% endif %}
+
+        {% if section.settings.image_2 != blank %}
+          <a href="{{ section.settings.link_2 | default: '#' }}" class="group block relative overflow-hidden w-full rounded-2xl max-h-[460px] lg:max-h-[520px]">
+            {{ section.settings.image_2
+              | image_url: width: 1200
+              | image_tag:
+              class: 'w-full h-full max-h-[460px] lg:max-h-[520px] object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105'
+            }}
+          </a>
+        {% endif %}
+      </div>
+
+      <!-- MOBILE (< md) -->
+      <div class="md:hidden space-y-2.5">
+        {% if section.settings.image_1 != blank %}
+          <a href="{{ section.settings.link_1 | default: '#' }}" class="group block relative overflow-hidden w-full rounded-xl max-h-[360px]">
+            {{ section.settings.image_1
+              | image_url: width: 1000
+              | image_tag:
+              class: 'w-full h-full max-h-[360px] object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105'
+            }}
+          </a>
+        {% endif %}
+
+        <div class="grid grid-cols-2 gap-2">
+          {% if section.settings.image_2 != blank %}
+            <a href="{{ section.settings.link_2 | default: '#' }}" class="group block relative overflow-hidden w-full rounded-xl max-h-[220px]">
+              {{ section.settings.image_2
+                | image_url: width: 800
+                | image_tag:
+                class: 'w-full h-full max-h-[220px] object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105'
+              }}
+            </a>
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
 
   </div>
 </section>
